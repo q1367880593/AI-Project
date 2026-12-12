@@ -1,0 +1,411 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		D10000000000000000000011 /* LotteryApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = D10000000000000000000001 /* LotteryApp.swift */; };
+		D10000000000000000000012 /* DrawResult.swift in Sources */ = {isa = PBXBuildFile; fileRef = D10000000000000000000003 /* DrawResult.swift */; };
+		D10000000000000000000013 /* MyNumber.swift in Sources */ = {isa = PBXBuildFile; fileRef = D10000000000000000000004 /* MyNumber.swift */; };
+		D10000000000000000000014 /* NetworkService.swift in Sources */ = {isa = PBXBuildFile; fileRef = D10000000000000000000005 /* NetworkService.swift */; };
+		D10000000000000000000015 /* CacheService.swift in Sources */ = {isa = PBXBuildFile; fileRef = D10000000000000000000006 /* CacheService.swift */; };
+		D10000000000000000000016 /* PrizeMatcher.swift in Sources */ = {isa = PBXBuildFile; fileRef = D10000000000000000000007 /* PrizeMatcher.swift */; };
+		D10000000000000000000017 /* AppViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = D10000000000000000000008 /* AppViewModel.swift */; };
+		D10000000000000000000018 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D10000000000000000000009 /* ContentView.swift */; };
+		D10000000000000000000019 /* NumberBall.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1000000000000000000000A /* NumberBall.swift */; };
+		D1000000000000000000001A /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1000000000000000000000B /* HomeView.swift */; };
+		D1000000000000000000001B /* MyNumbersView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1000000000000000000000C /* MyNumbersView.swift */; };
+		D1000000000000000000001C /* HistoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1000000000000000000000D /* HistoryView.swift */; };
+		D1000000000000000000001D /* PurchaseReminder.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1000000000000000000000F /* PurchaseReminder.swift */; };
+		D1000000000000000000001E /* PurchaseReminderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D10000000000000000000010 /* PurchaseReminderView.swift */; };
+		D1000000000000000000001F /* GlassStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = D10000000000000000000020 /* GlassStyle.swift */; };
+		D10000000000000000000028 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = D10000000000000000000029 /* Assets.xcassets */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		D10000000000000000000001 /* LotteryApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LotteryApp.swift; sourceTree = "<group>"; };
+		D10000000000000000000002 /* Lottery.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Lottery.entitlements; sourceTree = "<group>"; };
+		D10000000000000000000003 /* DrawResult.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DrawResult.swift; sourceTree = "<group>"; };
+		D10000000000000000000004 /* MyNumber.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MyNumber.swift; sourceTree = "<group>"; };
+		D10000000000000000000005 /* NetworkService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkService.swift; sourceTree = "<group>"; };
+		D10000000000000000000006 /* CacheService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CacheService.swift; sourceTree = "<group>"; };
+		D10000000000000000000007 /* PrizeMatcher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrizeMatcher.swift; sourceTree = "<group>"; };
+		D10000000000000000000008 /* AppViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppViewModel.swift; sourceTree = "<group>"; };
+		D10000000000000000000009 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		D1000000000000000000000A /* NumberBall.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NumberBall.swift; sourceTree = "<group>"; };
+		D1000000000000000000000B /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
+		D1000000000000000000000C /* MyNumbersView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MyNumbersView.swift; sourceTree = "<group>"; };
+		D1000000000000000000000D /* HistoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryView.swift; sourceTree = "<group>"; };
+		D1000000000000000000000F /* PurchaseReminder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PurchaseReminder.swift; sourceTree = "<group>"; };
+		D10000000000000000000010 /* PurchaseReminderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PurchaseReminderView.swift; sourceTree = "<group>"; };
+		D10000000000000000000020 /* GlassStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlassStyle.swift; sourceTree = "<group>"; };
+		D10000000000000000000029 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		D1000000000000000000000E /* Lottery.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Lottery.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		D10000000000000000000032 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		D10000000000000000000021 = {
+			isa = PBXGroup;
+			children = (
+				D10000000000000000000022 /* Lottery */,
+				D10000000000000000000027 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		D10000000000000000000022 /* Lottery */ = {
+			isa = PBXGroup;
+			children = (
+				D10000000000000000000001 /* LotteryApp.swift */,
+				D10000000000000000000023 /* Models */,
+				D10000000000000000000024 /* Services */,
+				D10000000000000000000007 /* PrizeMatcher.swift */,
+				D10000000000000000000025 /* ViewModels */,
+				D10000000000000000000026 /* Views */,
+				D10000000000000000000002 /* Lottery.entitlements */,
+				D10000000000000000000029 /* Assets.xcassets */,
+			);
+			path = Lottery;
+			sourceTree = "<group>";
+		};
+		D10000000000000000000023 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				D10000000000000000000003 /* DrawResult.swift */,
+				D10000000000000000000004 /* MyNumber.swift */,
+				D1000000000000000000000F /* PurchaseReminder.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		D10000000000000000000024 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				D10000000000000000000005 /* NetworkService.swift */,
+				D10000000000000000000006 /* CacheService.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		D10000000000000000000025 /* ViewModels */ = {
+			isa = PBXGroup;
+			children = (
+				D10000000000000000000008 /* AppViewModel.swift */,
+			);
+			path = ViewModels;
+			sourceTree = "<group>";
+		};
+		D10000000000000000000026 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				D10000000000000000000009 /* ContentView.swift */,
+				D1000000000000000000000A /* NumberBall.swift */,
+				D1000000000000000000000B /* HomeView.swift */,
+				D1000000000000000000000C /* MyNumbersView.swift */,
+				D1000000000000000000000D /* HistoryView.swift */,
+				D10000000000000000000010 /* PurchaseReminderView.swift */,
+				D10000000000000000000020 /* GlassStyle.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		D10000000000000000000027 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				D1000000000000000000000E /* Lottery.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		D10000000000000000000041 /* Lottery */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D10000000000000000000072 /* Build configuration list for PBXNativeTarget "Lottery" */;
+			buildPhases = (
+				D10000000000000000000031 /* Sources */,
+				D10000000000000000000032 /* Frameworks */,
+				D10000000000000000000033 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Lottery;
+			productName = Lottery;
+			productReference = D1000000000000000000000E /* Lottery.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		D10000000000000000000051 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1500;
+				LastUpgradeCheck = 1500;
+				TargetAttributes = {
+					D10000000000000000000041 = {
+						CreatedOnToolsVersion = 15.0;
+					};
+				};
+			};
+			buildConfigurationList = D10000000000000000000071 /* Build configuration list for PBXProject "Lottery" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = D10000000000000000000021;
+			productRefGroup = D10000000000000000000027 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				D10000000000000000000041 /* Lottery */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		D10000000000000000000033 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D10000000000000000000028 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		D10000000000000000000031 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D10000000000000000000011 /* LotteryApp.swift in Sources */,
+				D10000000000000000000012 /* DrawResult.swift in Sources */,
+				D10000000000000000000013 /* MyNumber.swift in Sources */,
+				D10000000000000000000014 /* NetworkService.swift in Sources */,
+				D10000000000000000000015 /* CacheService.swift in Sources */,
+				D10000000000000000000016 /* PrizeMatcher.swift in Sources */,
+				D10000000000000000000017 /* AppViewModel.swift in Sources */,
+				D10000000000000000000018 /* ContentView.swift in Sources */,
+				D10000000000000000000019 /* NumberBall.swift in Sources */,
+				D1000000000000000000001A /* HomeView.swift in Sources */,
+				D1000000000000000000001B /* MyNumbersView.swift in Sources */,
+				D1000000000000000000001C /* HistoryView.swift in Sources */,
+				D1000000000000000000001D /* PurchaseReminder.swift in Sources */,
+				D1000000000000000000001E /* PurchaseReminderView.swift in Sources */,
+				D1000000000000000000001F /* GlassStyle.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		D10000000000000000000061 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		D10000000000000000000062 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+			};
+			name = Release;
+		};
+		D10000000000000000000063 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Lottery/Lottery.entitlements;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "大乐透开奖查询";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				INFOPLIST_KEY_NSPrincipalClass = NSApplication;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.xiaolongbao.lottery;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		D10000000000000000000064 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Lottery/Lottery.entitlements;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "大乐透开奖查询";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				INFOPLIST_KEY_NSPrincipalClass = NSApplication;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.xiaolongbao.lottery;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		D10000000000000000000071 /* Build configuration list for PBXProject "Lottery" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D10000000000000000000061 /* Debug */,
+				D10000000000000000000062 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		D10000000000000000000072 /* Build configuration list for PBXNativeTarget "Lottery" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D10000000000000000000063 /* Debug */,
+				D10000000000000000000064 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = D10000000000000000000051 /* Project object */;
+}
