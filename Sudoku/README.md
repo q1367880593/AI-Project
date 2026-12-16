@@ -1,4 +1,4 @@
-# 每日数独存档
+# 每日数独
 
 抓取 [GMPuzzles GAS](https://www.gmpuzzles.com/blog/)（Genuinely Approachable Sudoku）系列每日数独，自动归档盘面截图与规则（英文原文 + 中文翻译），并提供网页浏览、已解状态与用时记录。
 
@@ -14,7 +14,9 @@ Sudoku/
 ├── front/                # H5 前端（纯展示，调用后端接口）
 │   ├── index.html
 │   ├── style.css
-│   └── app.js
+│   ├── app.js
+│   ├── favicon.png        # 浏览器标签页图标
+│   └── apple-touch-icon.png  # 苹果设备主屏幕图标
 ├── source/
 │   ├── json/             # 数据文件（见「数据文件说明」）
 │   ├── scripts/          # 抓取/翻译/提取脚本
@@ -44,7 +46,9 @@ Sudoku/
 - **启动自动检查**：服务启动时检查数据是否落后（最新一题早于昨天），落后则在后台增量抓取，不阻塞页面打开。
 - **手动刷新**：页面上「刷新」按钮触发增量抓取（只抓最新日期所在月到当前月），已有数据、翻译、链接、截图全部保留。
 - **已解标记**：卡片上标记完成时可填写「分 + 秒」用时，数据持久化到 `status.json`。不填时间则记录为 0 秒（界面不显示用时）。
-- **中英文切换**：表头按钮切换规则原文/中文；筛选与语言按钮重复点击不会刷新页面。
+- **中英文切换**：表头按钮切换规则原文/中文。
+- **时间排序**：「时间 ↑ / 时间 ↓」按钮按日期正序/倒序排列卡片。
+- **筛选与搜索**：按作者、已解状态筛选，支持日期/作者/标题/主题/规则关键词搜索。重复点击当前条件的按钮不会刷新页面。
 
 ## 配置
 
@@ -77,6 +81,7 @@ docker compose up -d --build
 - `docker-compose.yml` 将整个项目目录挂载到容器 `/app`：代码、数据、截图、config.json 均在 NAS 目录中，容器重建不丢数据，改配置后重启容器即可。
 - 镜像只装 Python 依赖，不含代码与数据（Dockerfile 配合挂载使用）。
 - 容器常驻期间不会自动抓新题：想更新数据点页面「刷新」按钮，或重启容器触发启动检查。
+- 更新 `front/` 下的静态文件（页面、图标）后无需重启容器，浏览器强刷即可；更新 `backend/`、`source/scripts/` 下的 Python 代码后需重启容器。
 - `restart: unless-stopped`：NAS 重启后容器自动拉起。
 
 ## 数据文件说明
@@ -104,6 +109,7 @@ docker compose up -d --build
 | 脚本 | 用途 |
 |---|---|
 | `source/scripts/scrape_gas.py` | 抓取指定年月（`python3 scrape_gas.py 2026 08`） |
+| `source/scripts/merge_translations.py` | 翻译合并（含人工翻译表 `T` 字典），重建数据时自动调用 |
 | `source/scripts/extract_xlsx.py` | 从 `source/导出.xlsx` 提取翻译生成 archive_cn.json |
 | `source/scripts/extract_archive.py` | 从 `source/数独存档2026.pdf` 提取翻译生成 archive_cn.json |
 
