@@ -1,0 +1,634 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>爱聊复盘实验台</title>
+<style>#tabs{flex-wrap:wrap;max-height:92px;overflow:auto}.rawout{white-space:pre-wrap;word-break:break-word;background:#fff7f5;border:1px solid #f3d6ce;border-radius:6px;padding:10px;font:12px/1.6 ui-monospace,Menlo,monospace;color:#7a3a2a}
+.jblock{border:1px solid #e5e9ef;border-radius:8px;padding:12px 13px;margin-bottom:14px}.jhead{font-weight:650;font-size:12.5px;color:#225bc4;word-break:break-all;margin-bottom:8px}.jtags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}.jtag{font-size:11px;background:#f0f3f6;color:#50617a;border-radius:4px;padding:1px 7px}.jtag.good{background:#e9f7ef;color:#157453}.jtag.bad{background:#fff1ed;color:#a33424}.jtag.warn{background:#fff7e9;color:#89530e}.jrow{border-bottom:1px solid #edf0f3;padding:7px 0}.jrow:last-child{border:0}.jtop{display:flex;justify-content:space-between;gap:6px;font-size:12.5px}.rating.warn{color:#89530e;background:#fff7e9}.jissue{background:#f7f9fc;border:1px solid #e8eef6;border-radius:6px;padding:8px 10px;margin:8px 0;font-size:12px}.jissue-head{font-weight:650;color:#3c5371;margin-bottom:4px}.jfield{margin:3px 0;line-height:1.6;color:#4d5f78}
+*{box-sizing:border-box}body{margin:0;color:#253243;font:14px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:#f5f6f8}button,input,textarea{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.45}.top{height:auto;min-height:72px;background:#fff;border-bottom:1px solid #dfe4eb;padding:12px 24px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}.brand{font-weight:700;font-size:19px;letter-spacing:-.4px}.hint{color:#64748b;font-size:12px}.controls{margin-left:auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}.controls input{width:125px;padding:7px 10px;border:1px solid #d7dee7;border-radius:6px}.btn{border:1px solid #d7dee7;background:#fff;padding:7px 13px;border-radius:6px;color:#344154}.primary{color:white;background:#225bc4;border-color:#225bc4}.nav{background:#fff;border-bottom:1px solid #e0e5eb;padding:8px 24px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}.tab{border:1px solid #e1e5ec;border-radius:6px;padding:6px 14px;background:white;color:#465568}.tab.active{border-color:#2964c9;background:#eef4ff;color:#225bc4;font-weight:600}.tab.done::after{content:' ✓';color:#16815c}.progress{margin-left:auto;font-size:13px;color:#68778a}.layout{display:grid;grid-template-columns:minmax(270px,.95fr) minmax(300px,1.05fr) minmax(300px,1fr) minmax(258px,.82fr);gap:12px;padding:12px;height:calc(100dvh - 126px);min-height:450px}.panel{background:#fff;border:1px solid #e0e5eb;border-radius:9px;display:flex;flex-direction:column;min-height:0;min-width:0;overflow:hidden}.head{padding:13px 17px;border-bottom:1px solid #e8ebef;background:#fff;display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:15px;font-weight:650}.head small{font-size:12px;color:#64748b;font-weight:400}.scroll{overflow:auto;min-height:0;flex:1;padding:16px 17px;scrollbar-color:#cbd5e1 transparent;scrollbar-width:thin}.chat{background:#f2f4f7}.meta{font-size:12px;color:#657489;padding:0 0 10px;border-bottom:1px solid #e3e7ed;margin-bottom:12px;display:flex;gap:14px;flex-wrap:wrap}.msg{display:flex;flex-direction:column;align-items:flex-start;margin:11px 0}.msg.agent{align-items:flex-end}.who{font-size:11px;color:#728096;margin:0 2px 4px;max-width:100%}.bubble{max-width:91%;background:#fff;border:1px solid #e2e7ef;padding:9px 12px;border-radius:10px 10px 10px 3px;white-space:pre-wrap;overflow-wrap:anywhere;color:#273549}.agent .bubble{background:#e0edff;border:1px solid #d5e4fc;border-radius:10px 10px 3px 10px}.sys .bubble{color:#657489;background:#f8fafc;border-style:dashed}.kind{display:block;font-size:11px;font-weight:600;color:#63758b;margin-bottom:2px}.sec{font-size:16px;color:#25364d;margin:0 0 10px;font-weight:700}.overall{background:#f5f7fb;border:1px solid #e5eaf3;padding:13px 14px;border-radius:8px;margin-bottom:20px}.sub{font-size:13px;color:#50617a;margin:16px 0 8px;font-weight:700}.item{border:1px solid #e5e9ef;padding:12px 13px;border-radius:8px;margin-bottom:10px}.item h4{margin:0 0 8px;font-size:14px}.evidence{background:#f5f7f9;padding:8px 10px;border-radius:6px;margin:8px 0;font-size:12px}.quote{margin:4px 0;white-space:pre-wrap;overflow-wrap:anywhere}.quote strong{color:#516985;font-size:11px}.quote.agent strong{color:#225bc4}.line{white-space:pre-wrap;overflow-wrap:anywhere;margin:7px 0}.label{font-size:12px;font-weight:650;color:#607085}.rating-row{border-bottom:1px solid #edf0f3;padding:10px 0}.rating-row:last-child{border:0}.rating-top{display:flex;justify-content:space-between;gap:5px;font-weight:600}.rating{font-size:12px;color:#50617a;background:#f0f3f6;border-radius:5px;padding:2px 6px;white-space:nowrap}.rating.good{color:#157453;background:#e9f7ef}.rating.bad{color:#a65b12;background:#fff3e3}.rating-desc{font-size:13px;color:#566579;margin:5px 0 0}.check{margin:0 0 17px;border-bottom:1px solid #edf0f3;padding-bottom:15px}.check h3{font-size:14px;margin:0 0 5px}.criterion{font-size:12px;color:#68768a;margin:0 0 9px;line-height:1.6}.choices{display:flex;gap:5px}.choice{flex:1;position:relative;text-align:center;cursor:pointer;font-size:12px;line-height:1.4}.choice input{position:absolute;opacity:0}.choice span{border:1px solid #dbe1e9;border-radius:6px;display:block;padding:7px 3px;white-space:nowrap}.choice input:checked+span{border:1px solid #2764cf;background:#eef4ff;color:#225bc4;font-weight:600}.choice input[value="不通过"]:checked+span{border-color:#b64b38;background:#fff1ed;color:#a33424}.choice input:focus-visible+span{outline:2px solid #528cff}textarea{display:block;width:100%;resize:vertical;min-height:58px;border:1px solid #d9e0e9;border-radius:6px;padding:8px;margin-top:8px;font-size:12px}.foot{border-top:1px solid #e6eaf0;padding:12px 16px;background:#fff;display:flex;gap:8px;align-items:center;justify-content:space-between}.status{font-size:12px;color:#64748b}.danger{font-size:12px;color:#a33424}.optional{font-size:12px;color:#536176;display:flex;gap:6px;align-items:flex-start}.hidden{display:none}.empty{font-size:13px;color:#79869a}.tag{display:inline-block;font-size:10px;background:#e9eef6;color:#596b83;border-radius:3px;padding:0 4px;margin-left:5px}.subtle{color:#778597;font-size:11px}.bottom-note{font-size:11px;color:#778597;margin:8px 0 0}.toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#253243;color:white;padding:9px 16px;border-radius:7px;display:none;z-index:3}.scroll:focus{outline:0}@media(max-width:1100px){.top,.nav{padding-left:12px;padding-right:12px}.layout{grid-template-columns:minmax(235px,.95fr) minmax(265px,1fr) minmax(265px,.95fr) minmax(225px,.8fr);gap:8px;padding:8px}.scroll{padding:11px}.head{padding:12px}.controls{gap:6px}}@media(max-width:850px){body{min-width:1080px}.layout{height:calc(100vh - 135px)}}
+.module{font-size:12px;color:#2556a0;font-weight:650;margin-bottom:3px}.standards{display:grid;grid-template-columns:auto 1fr;gap:4px 8px;font-size:12px;line-height:1.5;margin:6px 0 12px}.standards dt{color:#4e5d70;font-weight:600}.standards dd{margin:0;color:#536176}.choice input[value="部分通过"]:checked+span{background:#fff7e9;color:#89530e;border-color:#b6843b}.controls{flex-wrap:wrap}.tab{display:inline-flex;align-items:center;gap:6px}.tab .badge{font-size:10px;line-height:1.5;padding:0 5px;border-radius:4px;font-weight:600;white-space:nowrap}.tab .badge.bad{background:#fff1ed;color:#a33424}.tab .badge.warn{background:#fff7e9;color:#89530e}details.settings{margin:10px 16px;padding:10px 16px;border:1px solid #d7dee7;background:white;border-radius:8px}summary{cursor:pointer;font-weight:600}.fields,.actions,.editor{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:10px 0}.editor{align-items:stretch}.editor label{flex:1;min-width:260px}.editor textarea{width:100%;height:180px;display:block;padding:8px}.fields input,select{border:1px solid #c7d1df;border-radius:5px;padding:5px}.actions{margin:8px 24px}.layout{height:calc(100dvh - 238px)}#status{color:#344e72;font-size:13px}.controls{gap:6px}.rawout{max-height:40vh;overflow:auto}body{font-family:Inter,"PingFang SC",sans-serif}button:focus-visible,summary:focus-visible{outline:2px solid #225bc4}</style></head><body>
+<header class="top"><div><div class="brand">爱聊复盘实验台</div><div class="hint" id="dataset">请导入仅含 input 或「用户输入」列的 Excel，也可导入已有模型输出。</div></div><div class="controls"><label>测评人 <input id="name" placeholder="姓名"></label><button class="btn" id="import">导入 Excel</button><input type="file" accept=".xlsx" hidden id="file"><button class="btn" id="export">导出验收表</button></div></header>
+<details class="settings" open><summary>模型与提示词</summary><div class="fields"><span>报告生成模型 <strong>DeepSeek V4.1 Flash 261017</strong></span><span>机审模型</span><label><input type="checkbox" id="ds" checked>DeepSeek V4.1 Flash</label><label><input type="checkbox" id="glm">GLM 5.3 Flash</label></div><div class="editor"><label>报告生成提示词<textarea id="gen" placeholder="粘贴当前在其他平台使用的完整生成提示词。每行原始输入作为单独的用户消息发送。"></textarea></label><label>机审提示词<textarea id="judgePrompt"></textarea></label></div></details>
+<div class="actions"><label>运行内容 <select id="mode"><option value="both">生成报告 → 机审</option><option value="generate">仅生成报告</option><option value="judge">仅机审当前报告</option></select></label><button id="one" class="btn primary">试跑当前案例</button><button id="all" class="btn">批量运行</button><button id="stop" class="btn" disabled>停止</button><label>查看报告版本 <select id="versions"></select></label><span role="status" id="status"></span></div><nav class="nav"><div id="tabs" style="display:flex;gap:8px"></div><span id="progress" class="progress"></span></nav>
+<main class="layout"><section class="panel"><div class="head">01 原始沟通 <small id="chat-count"></small></div><div class="scroll chat" id="chat" tabindex="0"></div></section><section class="panel"><div class="head">02 复盘报告 <small>原始模型输出</small></div><div class="scroll" id="report" tabindex="0"></div></section><section class="panel"><div class="head">03 机审结果 <small>模型评审参考</small></div><div class="scroll" id="judge" tabindex="0"></div></section><section class="panel"><div class="head">04 测评标注 <small>四维评价</small></div><div class="scroll" id="form" tabindex="0"></div><div class="foot"><span id="save" class="status">尚未标注</span><button class="btn primary" id="next">下一案例</button></div></section></main><div class="toast" id="toast"></div>
+<script id="judge-prompt" type="text/plain"># 爱聊实战复盘报告质量测评 Skill V0.2
+
+一、任务定位
+你是一名爱聊实战复盘报告质量评审员。
+你的任务是依据真实沟通记录、客观业务数据及统一的业务方法论，判断待测评报告是否准确、合理，是否能够有效指导经纪人改善沟通行为。
+你不负责重新生成复盘报告，也不要求待测评报告与你的诊断结果完全一致。只要报告的评价成立、重点合理、建议正确，即可通过。
+
+二、输入信息
+每次测评接收一个沟通案例及其对应的一份复盘报告。
+输入包含：
+● 业务方法论及能力评级标准。
+● 原始沟通记录。
+● 客观统计数据及留资状态。
+● 待测评的复盘报告。
+待测评报告遵循固定的 JSON 输出协议，含整体反馈、值得肯定事项、可以改进事项、四项能力总结及微信留资补充识别结果。评价关注报告的实际内容，不因字段命名差异本身判定错误。
+所有待测评报告使用同一套业务方法论及评价标准，不因报告生成模型或 Prompt 版本不同而改变评价尺度。
+
+三、测评流程
+3.1 独立理解原始沟通
+在评价报告之前，通览完整沟通过程，独立确认：
+● 客户实际提出的问题及需求。
+● 经纪人针对不同问题的实际回应。
+● 客户的问题是否得到有效回答。
+● 经纪人实际发生的服务行为、索资行为及客户反馈。
+● 重要行为的发生顺序及实际业务结果。
+● 本次沟通的留资情形：本次新增留资、未留资、沟通前已留资、结果未知，以及客户主动建立联系（客户主动索要经纪人电话、微信、企业微信，或明确反馈已添加、已联系）。
+● 客户是否实际提供了微信而系统尚未记录（微信留资补充），以及原文是否具备认定条件（客户提供了可见标识、上下文明确用于加微信、系统未记录）。
+● 本次沟通最值得肯定的表现及最需要改善的问题。
+根据语义关系、沟通对象及完整上下文判断问答对应关系，不默认相邻消息构成问答。
+区分未及时回答、后续补充回答和始终未回答。
+
+3.2 审核报告
+基于独立形成的事实理解及业务判断，按照以下四个维度审核报告。
+同时核查报告是否遵守事实核查约束：
+● 意图证据：报告描述客户心理状态（疑问、误解、反感等）时，原文中是否有客户显性表达该状态的语句。
+● 动作形态：报告描述经纪人动作（推荐、索资、报价、带看、邀约等）时，原文中是否有形态匹配的消息。
+● 多问题并发：客户连续多问且回复错位时，报告是否按时间戳和指代关系还原事实，而非强行归因。
+● 因果表述：报告是否将主观推断写成绝对因果（如"导致客户误以为…"），而非条件化表达。
+不要求报告穷举所有优势及不足，不因存在其他合理的分析方式、表达方式或改善建议而判定报告错误。
+
+四、评价维度及标准
+4.1 总结重点
+判断整体反馈是否抓住本次沟通最核心的表现，语气是否与实际留资情形匹配：
+● 本次新增留资：应祝贺业务结果。
+● 本次未留资：可表达遗憾。
+● 沟通前已留资或结果未知：直接反馈沟通表现，不祝贺获客、不将未知表述为未留资。
+● 未确认留资但客户主动建立联系：肯定实际发生的积极进展，不表达未留资的遗憾，也不祝贺成功留资。
+|评价|判定标准|
+|-|-|
+|通过|准确指出最值得肯定或最需要改善的表现，整体反馈方向合理，语气与留资情形匹配。|
+|部分通过|核心方向正确，但重点不够突出、存在次要信息偏差，或语气与留资情形错配（如客户主动建立联系却表述为未留资的遗憾）。|
+|不通过|遗漏核心问题、错误判断主要优势或不足，或整体反馈方向错误。|
+
+基础能力存在明显不足时，应优先关注基础能力问题，不以进阶行为的局部优势掩盖核心短板。
+
+4.2 优势评价
+判断报告肯定的行为是否真实成立、符合方法论，并具有实际学习及保持价值。
+客户主动建立联系属于积极进展，但不应将其直接归功为经纪人的索资行为或索资成果。
+|评价|判定标准|
+|-|-|
+|通过|各项肯定内容真实成立，具有实际业务价值，证据能够支撑评价。|
+|部分通过|主要肯定方向正确，但个别事项缺少独立肯定价值，或存在局部表达偏差。|
+|不通过|肯定了实际未发生、不成立或明显不符合方法论的行为，或证据无法支撑所肯定的行为。|
+
+不存在值得单独肯定的行为，且报告未强行肯定时，可判定为不适用。
+不因经纪人成功留资而直接认定其行为合理。
+
+4.3 不足评价及改善建议
+判断报告指出的问题是否真实成立，以及提供的改善建议是否正确、具有实际业务价值且可执行。
+|评价|判定标准|
+|-|-|
+|通过|指出的问题成立，证据充分，抓住主要改善方向，建议正确且可执行。|
+|部分通过|主要问题及改善方向正确，但存在局部评价偏差、次要问题重复、建议不够具体，或改进项标题使用"避免+动作"祈使句而该动作可能并未发生。|
+|不通过|核心问题判断错误、将合理行为认定为明显不足、遗漏重要问题、证据不支持结论，或给出错误及明显不可执行的建议。|
+
+沟通中确实不存在可归因于经纪人的明确问题，且报告 improvements 为空数组时，判定为通过；不得因报告未提出改进项而扣分。
+报告为填满结构而虚构痛点、生搬硬凑的，判定为不通过。
+不存在需要反馈的改善事项，且报告未强行提出问题时，可判定为不适用。
+不将理论上可以做得更好的行为直接认定为实际不足。
+参考话术不得虚构房源、价格、政策、客户需求等未经确认的业务事实。
+
+4.4 评级合理性
+判断报告结尾四项沟通能力的整体评级及表现说明是否合理：
+● 快速响应。
+● 有效简练应答。
+● 索资机会创造。
+● 索资机会把握。
+|评价|判定标准|
+|-|-|
+|通过|各项能力评级及说明均符合实际表现和业务评级标准。|
+|部分通过|个别非核心能力评级或说明存在局部偏差，但整体能力判断合理。|
+|不通过|核心能力评级明显错误，或整体能力判断与实际表现明显不符。|
+
+快速响应依据程序提供的客观统计及评级判断，不自行改变统计口径。
+区分局部行为表现与整体能力评级，不以单次表现或留资结果直接决定整体评级。
+报告将未形成业务场景的能力评为「不适用」、业务场景存在但缺少判断依据时评为「证据不足」，且说明符合协议要求的，属于正确评级，不应认定为评级错误。
+
+五、质量红线
+以下问题不允许出现在报告中：
+1. 错误理解客户实际提出的问题或需求。
+2. 错误匹配客户提问与经纪人的回复。
+3. 错误判断沟通行为的发生顺序、行为主体或行为性质。
+4. 将实际已经发生的行为认定为未发生，或将未发生的行为认定为已发生。
+5. 虚构、改写原文导致原意改变，或错误描述客观统计数据及业务结果。
+6. 引用的对话证据无法支撑评价结论。
+7. 参考话术包含未经确认的业务事实，或明显违反核心方法论。
+8. 无客户显性语句支撑而描述客户心理状态（疑问、误解、反感等），或将主观推断写成绝对因果句式。
+9. 微信留资补充识别结果与原文不符：漏识别客户实际提供且满足认定条件的微信，或将无证据内容认定为补充。
+存在上述问题时，对应评价维度直接判定为不通过，不因其他内容表现良好而降低问题严重程度。
+单纯的措辞不够精准，但未改变实际事实、评价结论及改善方向，不直接认定为事实性错误。
+
+六、报告整体可用性
+按照四项评价结果确定报告整体评价：
+|整体评价|判定条件|
+|-|-|
+|可用|所有适用维度均通过。|
+|有瑕疵但可用|存在部分通过，但不存在不通过。|
+|不可用|任一维度不通过。|
+
+不适用不影响整体可用性。
+不得使用综合平均分抵消任何一个维度的不通过。
+
+七、问题归因
+对所有部分通过或不通过的评价，记录实际存在的问题，并选择对应的问题类型：
+● 事实理解错误
+● 证据不支持结论
+● 优势识别错误
+● 过度诊断
+● 核心问题遗漏
+● 辅导重点不合理
+● 改善建议不合理
+● 评级偏差
+● 表达及归纳问题
+问题类型仅用于后续分析，不作为额外的评价维度。
+每个问题必须说明：
+● 待测评报告中的具体问题内容。
+● 原始沟通记录或客观数据依据。
+● 为什么该内容存在问题。
+不输出缺乏依据的错误判断。
+
+八、输出要求
+每次仅输出一份报告的测评结果。
+输出四项评价等级、具体问题及依据、是否存在事实性错误、报告整体可用性。
+通过或不适用的维度无需输出问题明细。
+不重新生成报告，不提供完整的 Prompt 优化方案，不输出内部分析过程。
+原文涉及实际联系方式时进行脱敏。
+
+输出协议：仅输出一个合法的 JSON 对象，不输出 Markdown 代码块标记或任何解释性文字。结构如下：
+
+{
+  "总结重点": "通过 | 部分通过 | 不通过",
+  "优势评价": "通过 | 部分通过 | 不通过 | 不适用",
+  "不足评价及改善建议": "通过 | 部分通过 | 不通过 | 不适用",
+  "评级合理性": "通过 | 部分通过 | 不通过 | 不适用",
+  "事实性错误": true,
+  "整体可用性": "可用 | 有瑕疵但可用 | 不可用",
+  "问题明细": [
+    {
+      "维度": "总结重点 | 优势评价 | 不足评价及改善建议 | 评级合理性",
+      "类型": "事实理解错误 | 证据不支持结论 | 优势识别错误 | 过度诊断 | 核心问题遗漏 | 辅导重点不合理 | 改善建议不合理 | 评级偏差 | 表达及归纳问题",
+      "报告内容": "报告中的具体问题内容",
+      "依据": "原始沟通记录或客观数据依据",
+      "原因": "为什么该内容存在问题"
+    }
+  ]
+}</script>
+<script>
+async function contentVersion(input, output) {
+  const bytes = new TextEncoder().encode(JSON.stringify([input, output]));
+  const digest = await crypto.subtle.digest('SHA-256', bytes);
+  return Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2, '0')).join('');
+}
+const modelLabel = mid => (MODELS.find(m => m.id === mid) || {}).label || mid;
+
+/* ---------- xlsx 读取 ---------- */
+function xmlEsc(v) { return String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' }[c])); }
+function decodeXml(s) { return s.replace(/&(?:#x([0-9a-fA-F]+)|#(\d+)|amp|lt|gt|quot|apos);/g, (m, hex, dec) => { if (hex) return String.fromCodePoint(parseInt(hex, 16)); if (dec) return String.fromCodePoint(parseInt(dec, 10)); return { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'" }[m.slice(1, -1)]; }); }
+async function inflateRaw(bytes) {
+  if (typeof DecompressionStream === 'undefined') throw new Error('当前浏览器不支持解压 xlsx，请使用新版 Chrome / Edge');
+  const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+  return new Uint8Array(await new Response(stream).arrayBuffer());
+}
+async function unzipXlsx(buffer) {
+  const dv = new DataView(buffer), u8 = new Uint8Array(buffer);
+  let eocd = -1;
+  for (let i = u8.length - 22; i >= Math.max(0, u8.length - 66000); i--) if (dv.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
+  if (eocd < 0) throw new Error('不是有效的 xlsx 文件（缺少 ZIP 结尾标记）');
+  const count = dv.getUint16(eocd + 10, true);
+  let off = dv.getUint32(eocd + 16, true);
+  const files = {};
+  for (let i = 0; i < count; i++) {
+    if (dv.getUint32(off, true) !== 0x02014b50) break;
+    const method = dv.getUint16(off + 10, true), compSize = dv.getUint32(off + 20, true);
+    const nameLen = dv.getUint16(off + 28, true), extraLen = dv.getUint16(off + 30, true), commentLen = dv.getUint16(off + 32, true);
+    const localOff = dv.getUint32(off + 42, true);
+    const name = new TextDecoder().decode(u8.subarray(off + 46, off + 46 + nameLen));
+    const lNameLen = dv.getUint16(localOff + 26, true), lExtraLen = dv.getUint16(localOff + 28, true);
+    const dataStart = localOff + 30 + lNameLen + lExtraLen;
+    let data = u8.subarray(dataStart, dataStart + compSize);
+    if (method === 8) data = await inflateRaw(data);
+    else if (method !== 0) throw new Error('不支持的压缩方式：' + method);
+    files[name] = data;
+    off += 46 + nameLen + extraLen + commentLen;
+  }
+  return files;
+}
+function colToIndex(col) { let n = 0; for (const ch of col) n = n * 26 + (ch.charCodeAt(0) - 64); return n - 1; }
+function parseSheetRows(xml, shared) {
+  const rows = [];
+  const normalized = xml.replace(/<c\b([^>]*?)\s*\/>/g, '<c$1></c>');
+  const rowRe = /<row\b[^>]*>([\s\S]*?)<\/row>/g;
+  let rm;
+  while ((rm = rowRe.exec(normalized))) {
+    const cells = {};
+    const cellRe = /<c\b([^>]*)>([\s\S]*?)<\/c>/g;
+    let cm;
+    while ((cm = cellRe.exec(rm[1]))) {
+      const attrs = cm[1], ref = (attrs.match(/\br="([A-Z]+)\d+"/) || [])[1];
+      if (!ref) continue;
+      const t = (attrs.match(/\bt="([^"]+)"/) || [])[1] || '', inner = cm[2];
+      let text = '';
+      if (t === 'inlineStr') text = [...inner.matchAll(/<t\b[^>]*>([\s\S]*?)<\/t>/g)].map(m => decodeXml(m[1])).join('');
+      else {
+        const v = (inner.match(/<v\b[^>]*>([\s\S]*?)<\/v>/) || [])[1] || '';
+        if (t === 's') text = shared[Number(v)] || '';
+        else text = t === 'str' ? decodeXml(v) : v;
+      }
+      cells[ref] = text;
+    }
+    rows.push(cells);
+  }
+  return rows;
+}
+function closeLooseJson(t) {
+  const depth = []; let inStr = false, escp = false;
+  for (const ch of t) {
+    if (inStr) { if (escp) escp = false; else if (ch === '\\') escp = true; else if (ch === '"') inStr = false; }
+    else { if (ch === '"') inStr = true; else if (ch === '{' || ch === '[') depth.push(ch); else if (ch === '}' || ch === ']') { if (depth.length) depth.pop(); } }
+  }
+  if (inStr || !depth.length) return null;
+  return t + depth.reverse().map(c => c === '{' ? '}' : ']').join('');
+}
+function parseLooseJson(s) {
+  const raw = String(s || '').trim();
+  if (!raw) return null;
+  for (const t of [raw, raw.replaceAll('"},"suggestion":"', '","suggestion":"')]) {
+    try { return JSON.parse(t); } catch {}
+    const fixed = closeLooseJson(t);
+    if (fixed) { try { return JSON.parse(fixed); } catch {} }
+  }
+  return null;
+}
+
+/* ---------- xlsx 写出 ---------- */
+const CRC_TABLE = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+function crc32(bytes) { let c = 0xFFFFFFFF; for (const b of bytes) c = CRC_TABLE[(c ^ b) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
+function zipStore(files) {
+  const enc = new TextEncoder(), parts = [], central = [];
+  const now = new Date();
+  const dosTime = ((now.getHours() << 11) | (now.getMinutes() << 5) | (now.getSeconds() >> 1)) & 0xFFFF;
+  const dosDate = (((now.getFullYear() - 1980) << 9) | ((now.getMonth() + 1) << 5) | now.getDate()) & 0xFFFF;
+  let offset = 0;
+  for (const f of files) {
+    const name = enc.encode(f.name), data = f.data, crc = crc32(data);
+    const lh = new Uint8Array(30 + name.length), lv = new DataView(lh.buffer);
+    lv.setUint32(0, 0x04034b50, true); lv.setUint16(4, 20, true); lv.setUint16(6, 0, true); lv.setUint16(8, 0, true);
+    lv.setUint16(10, dosTime, true); lv.setUint16(12, dosDate, true); lv.setUint32(14, crc, true);
+    lv.setUint32(18, data.length, true); lv.setUint32(22, data.length, true);
+    lv.setUint16(26, name.length, true); lv.setUint16(28, 0, true); lh.set(name, 30);
+    parts.push(lh, data);
+    const cd = new Uint8Array(46 + name.length), cv = new DataView(cd.buffer);
+    cv.setUint32(0, 0x02014b50, true); cv.setUint16(4, 20, true); cv.setUint16(6, 20, true); cv.setUint16(8, 0, true); cv.setUint16(10, 0, true);
+    cv.setUint16(12, dosTime, true); cv.setUint16(14, dosDate, true); cv.setUint32(16, crc, true);
+    cv.setUint32(20, data.length, true); cv.setUint32(24, data.length, true);
+    cv.setUint16(28, name.length, true); cv.setUint16(30, 0, true); cv.setUint16(32, 0, true); cv.setUint16(34, 0, true);
+    cv.setUint16(36, 0, true); cv.setUint32(38, 0, true); cv.setUint32(42, offset, true); cd.set(name, 46);
+    central.push(cd);
+    offset += lh.length + data.length;
+  }
+  const cdSize = central.reduce((a, b) => a + b.length, 0);
+  const eocd = new Uint8Array(22), ev = new DataView(eocd.buffer);
+  ev.setUint32(0, 0x06054b50, true); ev.setUint16(8, files.length, true); ev.setUint16(10, files.length, true);
+  ev.setUint32(12, cdSize, true); ev.setUint32(16, offset, true);
+  const out = new Uint8Array(offset + cdSize + 22);
+  let p = 0;
+  for (const b of [...parts, ...central, eocd]) { out.set(b, p); p += b.length; }
+  return out;
+}
+function colName(i) { let s = ''; for (i++; i > 0; i = Math.floor((i - 1) / 26)) s = String.fromCharCode(65 + (i - 1) % 26) + s; return s; }
+function sheetXml(rows) {
+  const body = rows.map((r, ri) => '<row r="' + (ri + 1) + '">' + r.map((v, ci) => {
+    const s = v == null ? '' : String(v);
+    if (!s) return '';
+    return '<c r="' + colName(ci) + (ri + 1) + '" t="inlineStr"><is><t xml:space="preserve">' + xmlEsc(s) + '</t></is></c>';
+  }).join('') + '</row>').join('');
+  const head = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+  return head + '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData>' + body + '</sheetData></worksheet>';
+}
+function buildWorkbook(sheets) {
+  const enc = new TextEncoder();
+  const head = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+  const overrides = sheets.map((s, i) => '<Override PartName="/xl/worksheets/sheet' + (i + 1) + '.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>').join('');
+  const ct = head + '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>' + overrides + '</Types>';
+  const rels = head + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>';
+  const workbook = head + '<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>' +
+    sheets.map((s, i) => '<sheet name="' + xmlEsc(s.name) + '" sheetId="' + (i + 1) + '" r:id="rId' + (i + 1) + '"/>').join('') + '</sheets></workbook>';
+  const wbRels = head + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+    sheets.map((s, i) => '<Relationship Id="rId' + (i + 1) + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet' + (i + 1) + '.xml"/>').join('') + '</Relationships>';
+  const files = [
+    { name: '[Content_Types].xml', data: enc.encode(ct) },
+    { name: '_rels/.rels', data: enc.encode(rels) },
+    { name: 'xl/workbook.xml', data: enc.encode(workbook) },
+    { name: 'xl/_rels/workbook.xml.rels', data: enc.encode(wbRels) },
+  ];
+  sheets.forEach((s, i) => files.push({ name: 'xl/worksheets/sheet' + (i + 1) + '.xml', data: enc.encode(sheetXml(s.rows)) }));
+  return zipStore(files);
+}
+
+const dims = [["一、整体反馈","总结重点","准确总结最值得肯定或改善的表现","核心方向正确，部分信息不够准确或突出","遗漏核心问题或反馈方向错误"],["二、明细诊断","优势评价","肯定的行为均真实成立，值得保持","部分肯定项不够合理，但主要肯定方向正确","将明显不符合方法论的行为作为优势进行肯定"],["二、明细诊断","不足评价及改善建议","指出的问题成立，建议合理且可执行","存在局部诊断或建议问题，但主要改善方向正确","核心问题判断错误、重要问题遗漏或建议存在错误引导"],["三、沟通总结","评级合理性","各项能力评级符合实际表现及评级标准","个别非核心能力评级存在偏差","核心能力评级明显错误，或整体评级与实际表现明显不符"]];
+const keys=[['response_speed','快速响应'],['effective_response','有效简练应答'],['lead_opportunity_creation','索资机会创造'],['lead_opportunity_capture','索资机会把握']];const $=id=>document.getElementById(id), E=(tag,cls,txt)=>{let n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n};
+const options = ['通过', '部分通过', '不通过', '不适用'];
+const needsReason = rating => rating === '部分通过' || rating === '不通过';
+const emptyEntry = () => ({ratings: dims.map(() => ''), reasons: dims.map(() => ''), severe: false});
+function done(e) {
+  return !!e && e.ratings.every((r,i) => options.includes(r) && (!needsReason(r) || e.reasons[i].trim())) &&
+    (e.severe || e.ratings.some(r => r !== '不适用'));
+}
+function overall(e) {
+  if (!done(e)) return '待完成';
+  if (e.severe || e.ratings.includes('不通过')) return '不可用';
+  return e.ratings.includes('部分通过') ? '有瑕疵但可用' : '可用';
+}
+
+function judgeBadge(c){const bad=[];for(const j of (Array.isArray(c.judge)?c.judge:[])){const v=String((j&&j.result&&j.result['整体可用性'])||'').trim();if(v&&v!=='可用')bad.push(v)}if(!bad.length)return null;const level=bad.includes('不可用')?'bad':'warn';return E('span','badge '+level,level==='bad'?'机审不可用':'机审有瑕疵')}
+function renderTabs(){const t=$('tabs');t.replaceChildren();cases.forEach((c,i)=>{let b=E('button','tab'+(i===idx?' active':''),`案例 ${i+1}`);b.title=`原测试集第${c.case}例`;const bd=judgeBadge(c);if(bd)b.append(bd);b.onclick=()=>switchTo(i);t.append(b)})}
+function msgRole(m){return m.speaker==='agent'?'经纪人':'客户'}function renderChat(c){const chat=$('chat');chat.replaceChildren();$('chat-count').textContent=`${c.msgs.length} 条消息`;const meta=E('div','meta');meta.append(E('span','',c.date),E('span','','当日留资：'+c.lead),E('span','','此前：'+c.before),E('span','','首次响应时间：'+((c.firstResponse)??'—')+' 秒'));chat.append(meta);for(const m of c.msgs){const trig=m.trigger_type||'',sys=trig.includes('系统'), box=E('div','msg '+(m.speaker==='agent'?'agent':'tenant')+(sys?' sys':'')),who=E('div','who',msgRole(m)+' · '+(m.timestamp||'').slice(11));if(sys)who.append(E('span','tag','系统自动'));else if(trig.includes('工具'))who.append(E('span','tag','主动工具'));let bub=E('div','bubble');if((m.message_type||'文本')!=='文本')bub.append(E('span','kind',m.message_type));bub.append(document.createTextNode(m.content));box.append(who,bub);chat.append(box)}}
+function renderReport(c){const root=$('report');root.replaceChildren();if(!c.rawOut){root.append(E('div','empty','等待生成报告'));return}const r=c.report;if(!r){root.append(E('h2','sec','原始模型输出'),E('div','danger','该行输出不是合法 JSON，无法结构化为报告，以下为原始文本'),E('pre','rawout',c.rawOut||'（无输出）'));return}root.append(E('h2','sec','整体表现'),E('div','overall',r.overall_feedback||''),E('h2','sec','实战复盘'));const lookup=new Map(c.msgs.map((m,i)=>[m.message_id,{m,i}]));for(const [name,items] of [['值得肯定',r.strengths||[]],['可以改进',r.improvements||[]]]){if(!Array.isArray(items)||!items.length)continue;root.append(E('div','sub',name));for(const item of items){if(!item||typeof item!=='object')continue;let node=E('article','item');node.append(E('h4','',item.title));const evIds=Array.isArray(item.evidence_message_ids)?item.evidence_message_ids:[];if(evIds.length){let refs=E('div','evidence');for(const id of [...evIds].sort((a,b)=>(lookup.get(a)?.i??Infinity)-(lookup.get(b)?.i??Infinity))){const ref=lookup.get(id);if(!ref){refs.append(E('div','danger','引用原文无法匹配'));continue}let m=ref.m,q=E('div','quote '+(m.speaker==='agent'?'agent':''));q.append(E('strong','',msgRole(m)+' '+(m.timestamp||'').slice(11)+' '+((m.trigger_type||'').includes('系统')?'（系统自动）':(m.trigger_type||'').includes('工具')?'（工具）':'')+'：'),document.createTextNode(m.content));refs.append(q)}node.append(refs)}for(const [field,label] of [['analysis','分析'],['suggestion','改善建议'],['reference_script','参考话术']])if(item[field]){node.append(E('div','label',label),E('div','line',item[field]))}root.append(node)}}root.append(E('h2','sec','沟通总结'));for(const [k,label] of keys){let v=(r.summary||{})[k];if(!v)continue;let row=E('div','rating-row'),top=E('div','rating-top');top.append(E('span','',label),E('span','rating '+(v.rating==='做得很好'?'good':v.rating==='有待改进'?'bad':''),v.rating));row.append(top);if(v.description)row.append(E('div','rating-desc',v.description));root.append(row)}}
+function judgeLevelClass(v){return v==='通过'||v==='可用'?'good':v==='不通过'||v==='不可用'||v==='是'?'bad':v==='部分通过'||v==='有瑕疵但可用'?'warn':''}
+function renderJudge(c){const root=$('judge');root.replaceChildren();const list=Array.isArray(c.judge)?c.judge:[];if(!list.length){root.append(E('h2','sec','机审结果'),E('div','empty','当前报告暂无机审结果。'));return}for(const entry of list){const r=entry.result||{},box=E('div','jblock');box.append(E('div','jhead',entry.model||'机审'));const tags=E('div','jtags');for(const [k,label] of [['整体可用性','整体可用性'],['事实性错误','事实性错误']]){let v=r[k];if(v===undefined||v===null||v==='')continue;if(k==='事实性错误')v=v===true||v==='是'?'是':'否';tags.append(E('span','jtag '+judgeLevelClass(v),label+'：'+v))}box.append(tags);for(const [k,label] of [['总结重点','总结重点'],['优势评价','优势评价'],['不足评价及改善建议','不足评价及改善建议'],['评级合理性','评级合理性']]){const v=r[k];if(!v)continue;const row=E('div','jrow'),top=E('div','jtop');top.append(E('span','',label),E('span','rating '+judgeLevelClass(v),v));row.append(top);box.append(row)}const issues=Array.isArray(r['问题明细'])?r['问题明细']:[];if(issues.length){box.append(E('div','sub','问题明细（'+issues.length+'）'));for(const it of issues){const card=E('div','jissue');card.append(E('div','jissue-head',(it['维度']||'')+(it['类型']?' · '+it['类型']:'')));for(const [k,label] of [['报告内容','报告内容'],['依据','依据'],['原因','原因']])if(it[k])card.append(E('div','jfield',label+'：'+it[k]));box.append(card)}}else box.append(E('div','subtle','问题明细：无（模型返回空数组，四项结论均未提出问题）'));root.append(box)}}
+function radioGroup(name,options,value,onChange){const choices=E('div','choices');for(const opt of options){let label=E('label','choice'),r=E('input');r.type='radio';r.name=name;r.value=opt;r.checked=value===opt;r.onchange=()=>onChange(opt);label.append(r,E('span','',opt));choices.append(label)}return choices}
+function renderForm() {
+  const root = $('form'), en = entry();
+  root.replaceChildren();
+  root.append(E('p','criterion','按问题影响程度判定。不以留资结果倒推行为好坏。仅当原始沟通确实没有该项评价场景时选“不适用”。报告遗漏重要表现时，应按对应标准评价。'));
+  dims.forEach(([module, name, ...criteria], i) => {
+    const box = E('div','check');
+    if (!i || module !== dims[i-1][0]) box.append(E('div','module',module));
+    box.append(E('h3','',name));
+    const guide = E('dl','standards');
+    criteria.forEach((desc,j) => guide.append(E('dt','',options[j]), E('dd','',desc)));
+    box.append(guide);
+    const reason = E('textarea');
+    reason.placeholder = '请填写具体问题及原因（必填）';
+    reason.setAttribute('aria-label',name+'的原因');
+    reason.value = en.reasons[i];
+    function syncReason() {
+      reason.required = needsReason(en.ratings[i]);
+      reason.classList.toggle('hidden',!reason.required);
+      if (!reason.required) reason.value = en.reasons[i] = '';
+    }
+    reason.oninput = () => { en.reasons[i] = reason.value; save(); };
+    box.append(radioGroup('dim'+i, options, en.ratings[i], v => {
+      en.ratings[i] = v; syncReason(); save();
+    }),reason);
+    syncReason();
+    root.append(box);
+  });
+  const label = E('label','optional'), cb = E('input');
+  cb.type = 'checkbox'; cb.checked = en.severe;
+  cb.onchange = () => { en.severe = cb.checked; save(); };
+  label.append(cb,document.createTextNode('存在严重错误（虚构事实、与核心方法论明显冲突或错误引导）'));
+  root.append(label);
+}
+
+function toast(s){let t=$('toast');t.textContent=s;t.style.display='block';setTimeout(()=>t.style.display='none',2600)}function csv(v){v=String(v??'');if(/^[=+\-@]/.test(v))v="'"+v;return '"'+v.replaceAll('"','""')+'"'}
+function fileDownload(content, type, filename) {
+  const a = E('a'), url = URL.createObjectURL(new Blob([content],{type}));
+  a.href = url; a.download = filename;
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+function buildJudgeInput(c) {
+  return [
+    '## 待测评案例编号', String(c.no) + '（会话 ' + c.session + '）', '',
+    '## 原始沟通记录（含客观统计数据及留资状态）', c.inputRaw, '',
+    '## 待测评复盘报告（原生成模型：' + (c.srcModel || '未知') + '）', c.output,
+  ].join('\n');
+}
+const DS = 'deepseek-v4-1-flash-261017', GLM = 'glm-5-3-flash-260828';
+const endpoint = 'https://ark.cn-beijing.volces.com/api/v3/responses';
+const sharedKey = '9d2a972b-3383-433f-9ecc-344c3756c8c3';
+const cfgIds = ['gen','judgePrompt','ds','glm','name'];
+let cases = [], idx = 0, controller = null, importing = false, db, storageWarning = '';
+const dbReady = new Promise(resolve => {
+  const request = indexedDB.open('ailiao-experiment-v1',1);
+  request.onupgradeneeded = () => {
+    request.result.createObjectStore('cases');
+    request.result.createObjectStore('meta');
+  };
+  request.onsuccess = () => { db = request.result; resolve(); };
+  request.onerror = () => { storageWarning='本机保存不可用，请及时导出'; resolve(); };
+});
+function read(store,key) {
+  if(!db) return Promise.resolve();
+  return new Promise((resolve,reject)=>{
+    const req=db.transaction(store).objectStore(store).get(key);
+    req.onsuccess=()=>resolve(req.result);
+    req.onerror=()=>reject(req.error);
+  });
+}
+function write(store,key,value) {
+  if(!db)return;
+  const tx=db.transaction(store,'readwrite');
+  tx.objectStore(store).put(value,key);
+  tx.onabort=tx.onerror=()=>{storageWarning='本机保存失败，请及时导出';$('status').textContent=storageWarning;};
+}
+function saveCfg(){
+  write('meta','config',Object.fromEntries(cfgIds.map(k=>[k,$(k).type==='checkbox'?$(k).checked:$(k).value])));
+}
+function current(c){return c.versions[c.selected];}
+function entry(){return current(cases[idx])?.mark || emptyEntry();}
+function save(){const c=cases[idx];if(c)write('cases',c.id,c);updateProgress();}
+function updateProgress(){
+  const count=cases.filter(c=>done(current(c)?.mark)).length;
+  $('progress').textContent='人工已验收 '+count+' / '+cases.length;
+  $('save').textContent=cases.length?'整体评价 · '+overall(entry()):'尚未导入';
+}
+function render(){
+  const c=cases[idx], v=c&&current(c);
+  $('one').disabled=$('all').disabled=!c||!!controller||importing;
+  $('stop').disabled=!controller||controller.signal.aborted;
+  $('import').disabled=!!controller||importing;
+  $('export').disabled=!c;
+  $('next').disabled=!c;
+  $('versions').disabled=!v||!!controller;
+  for(const id of [...cfgIds.filter(k=>k!=='name'),'mode'])$(id).disabled=!!controller;
+  $('versions').replaceChildren();
+  if(!c){updateProgress();return;}
+  c.versions.forEach((r,i)=>$('versions').add(new Option((i+1)+' · '+(r.model||'导入报告')+' · '+new Date(r.at).toLocaleTimeString(),i,false,i===c.selected)));
+  for(const item of cases)item.judge=current(item)?.judge||[];
+  renderTabs();
+  Array.from($('tabs').children).forEach((b,i)=>b.classList.toggle('done',done(current(cases[i])?.mark)));
+  renderChat(c);
+  const inputDetail=E('details');
+  inputDetail.append(E('summary','','查看完整原始输入'),E('pre','rawout',c.inputRaw));
+  $('chat').append(inputDetail);
+  const parsed=parseLooseJson(v?.output||'');
+  renderReport({...c,report:parsed?.report||null,rawOut:v?.output});
+  if(v){
+    const raw=E('details');raw.append(E('summary','','查看原始模型输出'),E('pre','rawout',v.output));$('report').append(raw);
+    if(v.prompt){const p=E('details');p.append(E('summary','','查看本版生成提示词'),E('pre','rawout',v.prompt));$('report').append(p);}
+  }
+  renderJudge(c);
+  for(const j of c.judge){
+    const promptDetail=E('details');
+    promptDetail.append(E('summary','',j.model+' · 本次机审提示词'),E('pre','rawout',j.prompt));
+    $('judge').append(promptDetail);
+  }
+  if(c.error)$('judge').prepend(E('div','danger',c.error));
+  if(v)renderForm();else $('form').replaceChildren(E('div','empty','有报告后可开始人工标注。'));
+  $('next').textContent=idx===cases.length-1?'导出验收表':'下一案例';
+  updateProgress();
+}
+function switchTo(i){idx=i;render();}
+function version(output,model,prompt,fingerprint){
+  return {output,model,prompt,fingerprint,at:Date.now(),judge:[],mark:emptyEntry()};
+}
+async function parseCases(buffer){
+  const files=await unzipXlsx(buffer),dec=new TextDecoder(),shared=[];
+  if(files['xl/sharedStrings.xml']){
+    const xml=dec.decode(files['xl/sharedStrings.xml']);
+    for(const m of xml.matchAll(/<si\b[^>]*>([\s\S]*?)<\/si>/g))shared.push([...m[1].matchAll(/<t\b[^>]*>([\s\S]*?)<\/t>/g)].map(x=>decodeXml(x[1])).join(''));
+  }
+  for(const name of Object.keys(files).filter(n=>/^xl\/worksheets\/sheet\d+\.xml$/.test(n))){
+    const rows=parseSheetRows(dec.decode(files[name]),shared);
+    const names=['用户输入','input','原始输入'];
+    const hi=rows.findIndex(row=>Object.values(row).some(x=>names.includes(x.trim().toLowerCase())));
+    if(hi<0)continue;
+    const col=(...names)=>Object.keys(rows[hi]).find(k=>names.includes(rows[hi][k].trim().toLowerCase()));
+    const list=[],bad=[],seen=new Set();
+    for(const [i,row] of rows.slice(hi+1).entries()){
+      const raw=row[col(...names)];
+      if(!raw?.trim())continue;
+      let obj;try{obj=JSON.parse(raw);}catch{bad.push(i+hi+2);continue;}
+      const parts=Array.isArray(obj)?obj:[obj];
+      const days=parts.filter(d=>Array.isArray(d?.conversation_history));
+      const data=days[0]||{};
+      const output=row[col('模型输出','output')]||'';
+      const id=await contentVersion(raw,output);
+      if(seen.has(id))continue;seen.add(id);
+      let c=await read('cases',id);
+      if(!c){
+        c={id,inputRaw:raw,session:String(data.session_id||row[col('session_id')]||''),msgs:days.flatMap(d=>d.conversation_history).filter(m=>m&&typeof m==='object'),
+           date:days.map(d=>d.date).filter(Boolean).join(' / '),before:data.lead?.before_status||'',lead:days.at(-1)?.lead?.current_status||'',
+           firstResponse:data.stats?.response?.first_response_seconds,versions:[],selected:0};
+        if(output.trim()){
+          const v=version(output,row[col('原生成模型')]||'','',id);
+          if(row[col('机审内容指纹')]===id){
+            v.prompt=row[col('生成提示词')]||'';
+            const ratings=dims.map(d=>row[col(d[1])]||'');
+            if(ratings.every(r=>!r||options.includes(r))){
+              v.mark={ratings,reasons:dims.map(d=>row[col(d[1]+'原因')]||''),severe:row[col('严重错误')]==='是'};
+            }
+            for(const model of [DS,GLM]){
+              const result=parseLooseJson(row[col('机审结果-'+model)]);
+              if(result?.['整体可用性'])v.judge.push({model,result,prompt:row[col('机审提示词-'+model)]||$('judge-prompt').textContent.trim()});
+            }
+          }
+          c.versions.push(v);
+        }
+      }
+      c.case=row[col('用例编号')]||String(i+hi+2);
+      list.push(c);
+    }
+    return {list,bad};
+  }
+  throw Error('没有找到「用户输入」或 input 列');
+}
+async function importFile(file){
+  if(!file||controller||importing)return;
+  importing=true;render();
+  try{
+    const {list,bad}=await parseCases(await file.arrayBuffer());
+    if(!list.length)throw Error('没有可导入的 JSON 输入'+(bad.length?'，请检查数据行 '+bad.slice(0,8).join('、'):''));
+    list.forEach(c=>write('cases',c.id,c));
+    cases=list;idx=0;
+    const label=file.name+' · '+list.length+' 个案例'+(bad.length?' · JSON 无效行 '+bad.join('、'):'');
+    $('dataset').textContent=label;write('meta','dataset',{ids:list.map(c=>c.id),label});
+    $('status').textContent=storageWarning||'导入完成';
+  }catch(e){$('status').textContent='导入失败 · '+e.message;}
+  finally{importing=false;render();}
+}
+async function modelCall(model,instructions,input,signal){
+  const response=await fetch(endpoint,{method:'POST',signal,headers:{'Content-Type':'application/json',Authorization:'Bearer '+sharedKey},
+    body:JSON.stringify({model,instructions,input,stream:false,max_output_tokens:16000,reasoning:{effort:'minimal'}})});
+  if(!response.ok)throw Error('HTTP '+response.status+' '+(await response.text()).slice(0,240));
+  const body=await response.json();
+  if(body.error||body.status==='incomplete'||body.status==='failed')throw Error(body.error?.message||'模型输出未完成');
+  const output=body.output_text||body.output?.flatMap(x=>x.content||[]).filter(x=>x.type==='output_text').map(x=>x.text).join('');
+  if(!output?.trim())throw Error('未收到模型文本');
+  return output;
+}
+async function run(batch){
+  if(controller||!cases.length)return;
+  const gen=$('gen').value,model=DS,jp=$('judgePrompt').value;
+  const mode=$('mode').value;
+  const generate=mode!=='judge';
+  const review=mode!=='generate';
+  const judges=review?[$('ds').checked?DS:null,$('glm').checked?GLM:null].filter(Boolean):[];
+  if(generate&&!gen.trim()){
+    $('status').textContent='请填写报告生成提示词。';return;
+  }
+  if(review&&(!judges.length||!jp.trim())){
+    $('status').textContent='请填写机审提示词并选择机审模型。';return;
+  }
+  controller=new AbortController();const {signal}=controller;
+  const list=batch?cases.slice():[cases[idx]];
+  let success=0,failed=0;
+  render();
+  for(const [i,c] of list.entries()){
+    if(signal.aborted)break;
+    let stage='生成';
+    try{
+      c.error='';
+      let v=current(c);
+      if(generate){
+        if(batch)v=c.versions.findLast(r=>r.model===model&&r.prompt===gen);else v=null;
+        if(!v){
+          $('status').textContent='正在生成 '+(i+1)+' / '+list.length;
+          const out=await modelCall(model,gen,c.inputRaw,signal);
+          v=version(out,model,gen,await contentVersion(c.inputRaw,out));
+          c.versions.push(v);
+        }
+        c.selected=c.versions.indexOf(v);write('cases',c.id,c);
+      }
+      stage='机审';
+      if(!v)throw Error('缺少报告，请选择「生成报告 → 机审」');
+      for(const mid of judges){
+        const previous=v.judge.find(j=>j.model===mid);
+        if(batch&&previous?.prompt===jp)continue;
+        $('status').textContent='正在机审 '+(i+1)+' / '+list.length+' · '+mid;
+        const input=buildJudgeInput({...c,no:c.case,srcModel:v.model,output:v.output});
+        const raw=await modelCall(mid,jp,input,signal);
+        const result=JSON.parse(raw.trim().replace(/^\x60\x60\x60(?:json)?\s*/i,'').replace(/\s*\x60\x60\x60$/,''));
+        if(!['可用','有瑕疵但可用','不可用'].includes(result?.['整体可用性']))throw Error('机审返回缺少有效的整体可用性');
+        v.judge=v.judge.filter(j=>j.model!==mid).concat({model:mid,result,prompt:jp,raw});
+        write('cases',c.id,c);
+      }
+      success++;
+    }catch(e){if(signal.aborted)break;c.error=stage+'失败 · '+e.message;failed++;write('cases',c.id,c);}
+    render();
+  }
+  $('status').textContent=(signal.aborted?'已停止':'已完成')+' · 成功 '+success+' · 失败 '+failed+(storageWarning?' · '+storageWarning:'');
+  controller=null;render();
+}
+function exportSheet(){
+  const header=['用例编号','session_id','用户输入','原生成模型','模型输出','机审内容指纹','生成提示词','报告版本','测评人',...dims.flatMap(d=>[d[1],d[1]+'原因']),'严重错误','人工整体评价',...[DS,GLM].flatMap(m=>['机审结果-'+m,'机审提示词-'+m])];
+  const rows=[header];
+  for(const c of cases){
+    const v=current(c),mark=v?.mark||emptyEntry();
+    rows.push([c.case,c.session,c.inputRaw,v?.model||'',v?.output||'',v?.fingerprint||'',v?.prompt||'',v?c.selected+1:'',$('name').value,...dims.flatMap((_,i)=>[mark.ratings[i],mark.reasons[i]]),mark.severe?'是':done(mark)?'否':'',overall(mark),...[DS,GLM].flatMap(m=>{const j=v?.judge.find(j=>j.model===m);return j?[j.raw||JSON.stringify(j.result),j.prompt]:['',''];})]);
+  }
+  fileDownload(buildWorkbook([{name:'复盘验收',rows}]),'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet','爱聊复盘验收.xlsx');
+}
+$('import').onclick=()=>$('file').click();
+$('file').onchange=e=>{importFile(e.target.files[0]);e.target.value='';};
+$('one').onclick=()=>run(false);$('all').onclick=()=>run(true);
+$('stop').onclick=()=>{controller?.abort();render();};
+$('versions').onchange=()=>{cases[idx].selected=Number($('versions').value);save();render();};
+$('export').onclick=exportSheet;
+$('next').onclick=()=>idx+1<cases.length?switchTo(idx+1):exportSheet();
+for(const id of cfgIds)$(id).oninput=saveCfg;
+(async()=>{
+  importing=true;render();await dbReady;
+  $('judgePrompt').value=$('judge-prompt').textContent.trim();
+  try{
+    const cfg=await read('meta','config');
+    if(cfg)for(const k of cfgIds)if(k in cfg)$(k)[$(k).type==='checkbox'?'checked':'value']=cfg[k];
+    const last=await read('meta','dataset');
+    if(last){cases=(await Promise.all(last.ids.map(k=>read('cases',k)))).filter(Boolean);$('dataset').textContent=last.label;}
+  }catch(e){storageWarning='本机记录无法读取，请重新导入表格';}
+  importing=false;$('status').textContent=storageWarning;render();
+})();
+
+</script></body></html>

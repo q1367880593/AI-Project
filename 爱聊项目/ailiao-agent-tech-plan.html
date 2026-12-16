@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>爱聊 AI 赋能经纪人 · 技术方案与团队分工</title>
+<style>
+  :root{
+    --bg:#0A0F16;
+    --bg-2:#0D141D;
+    --panel:#101B28;
+    --panel-2:#13202F;
+    --line:#1E2C3D;
+    --line-soft:rgba(255,255,255,.07);
+    --ink:#E6EDF4;
+    --ink-dim:#93A4B6;
+    --ink-faint:#5E7085;
+    --orange:#FF7A45;
+    --orange-soft:rgba(255,122,69,.14);
+    --cyan:#4FC3D6;
+    --cyan-soft:rgba(79,195,214,.12);
+    --green:#6FCF97;
+    --yellow:#F2C94C;
+    --red:#EB5757;
+    --mono:"SF Mono","JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+    --serif:"Songti SC","Noto Serif SC","STSong",serif;
+    --sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--sans);
+    font-size:14.5px;
+    line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+  }
+  /* 蓝图网格底纹 */
+  body::before{
+    content:"";
+    position:fixed;inset:0;pointer-events:none;z-index:0;
+    background-image:
+      linear-gradient(rgba(120,160,210,.045) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(120,160,210,.045) 1px,transparent 1px);
+    background-size:44px 44px;
+    mask-image:radial-gradient(ellipse 120% 70% at 50% 0%,#000 35%,transparent 85%);
+  }
+  .wrap{max-width:1180px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
+
+  /* ---------- 目录 ---------- */
+  .toc{
+    position:fixed;left:18px;top:50%;transform:translateY(-50%);
+    z-index:50;display:flex;flex-direction:column;gap:4px;
+  }
+  .toc a{
+    color:var(--ink-faint);text-decoration:none;font-family:var(--mono);font-size:11px;
+    letter-spacing:.05em;padding:3px 10px 3px 14px;border-left:1px solid var(--line);
+    transition:color .2s,border-color .2s;white-space:nowrap;
+  }
+  .toc a:hover{color:var(--ink)}
+  .toc a.on{color:var(--orange);border-left-color:var(--orange)}
+
+  /* ---------- Hero ---------- */
+  header.hero{padding:72px 0 44px;position:relative}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:10px;
+    font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;
+    color:var(--cyan);text-transform:uppercase;
+  }
+  .eyebrow::before{content:"";width:26px;height:1px;background:var(--cyan)}
+  .eyebrow .dot{width:6px;height:6px;background:var(--cyan);border-radius:50%;opacity:.85}
+  h1{
+    font-family:var(--serif);font-weight:600;font-size:44px;line-height:1.25;
+    margin:18px 0 10px;letter-spacing:.02em;
+  }
+  h1 em{font-style:normal;color:var(--orange)}
+  .sub{color:var(--ink-dim);font-size:15px;max-width:560px}
+  .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:40px}
+  .kpi{
+    background:linear-gradient(180deg,var(--panel),transparent 130%);
+    border:1px solid var(--line);padding:18px 20px;position:relative;overflow:hidden;
+  }
+  .kpi::after{content:"";position:absolute;right:-18px;top:-18px;width:72px;height:72px;
+    border:1px solid var(--line-soft);transform:rotate(45deg)}
+  .kpi .tag{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--ink-faint)}
+  .kpi .num{font-family:var(--mono);font-size:26px;font-weight:600;margin-top:6px;color:var(--ink)}
+  .kpi .num b{color:var(--orange);font-weight:600}
+  .kpi .desc{font-size:12px;color:var(--ink-dim);margin-top:4px}
+
+  /* ---------- 通用 Section ---------- */
+  section.block{padding:34px 0 10px;opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+  section.block.in{opacity:1;transform:none}
+  .sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:22px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+  .sec-no{font-family:var(--mono);font-size:13px;color:var(--orange);letter-spacing:.08em}
+  .sec-title{font-family:var(--serif);font-size:24px;font-weight:600}
+  .sec-en{font-family:var(--mono);font-size:11px;color:var(--ink-faint);letter-spacing:.12em;text-transform:uppercase}
+
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .grid-2 > *{min-width:0}
+  .grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .card{
+    background:var(--panel);border:1px solid var(--line);
+    padding:20px 20px 18px;position:relative;
+  }
+  .card h4{font-size:13.5px;font-weight:600;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+  .card h4 .idx{font-family:var(--mono);font-size:11px;color:var(--orange)}
+  .card p,.card li{color:var(--ink-dim);font-size:13px}
+  .card ul{list-style:none;margin-top:8px}
+  .card ul li{padding:5px 0 5px 16px;position:relative}
+  .card ul li::before{content:"▸";position:absolute;left:0;color:var(--orange);font-size:11px;top:6px}
+  .note{font-size:12px;color:var(--ink-faint);margin-top:12px;display:flex;gap:8px;align-items:baseline}
+  .note::before{content:"※";color:var(--yellow)}
+
+  /* ---------- 流水线 ---------- */
+  .pipeline{display:flex;align-items:stretch;gap:0;flex-wrap:wrap}
+  .step{
+    flex:1;min-width:150px;background:var(--panel-2);border:1px solid var(--line);
+    padding:14px 14px 12px;position:relative;
+  }
+  .step .s-no{font-family:var(--mono);font-size:10px;color:var(--cyan);letter-spacing:.1em}
+  .step .s-name{font-size:13.5px;font-weight:600;margin-top:4px}
+  .step .s-desc{font-size:12px;color:var(--ink-dim);margin-top:6px;line-height:1.55}
+  .step .s-tag{margin-top:8px;display:inline-block;font-family:var(--mono);font-size:10px;
+    color:var(--orange);background:var(--orange-soft);padding:2px 8px}
+  .arrow{
+    display:flex;align-items:center;padding:0 6px;color:var(--orange);
+    font-family:var(--mono);font-size:15px;flex-shrink:0;
+  }
+
+  /* ---------- 全景图 ---------- */
+  .blueprint{background:var(--panel);border:1px solid var(--line);padding:26px 26px 22px;margin-bottom:18px}
+  .base-bar{
+    display:flex;align-items:center;justify-content:center;gap:14px;
+    border:1px dashed rgba(79,195,214,.45);background:var(--cyan-soft);
+    padding:14px 18px;margin-bottom:30px;text-align:center;position:relative;
+  }
+  .base-bar .b-name{font-weight:600;font-size:14.5px;color:var(--cyan)}
+  .base-bar .b-items{font-size:12px;color:var(--ink-dim);display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+  .base-bar .b-items code{
+    font-family:var(--mono);font-size:11px;background:rgba(0,0,0,.28);
+    padding:2px 8px;color:var(--ink);border:1px solid var(--line)
+  }
+  .modules{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;position:relative}
+  .modules::before{
+    content:"";position:absolute;top:-16px;left:12.5%;right:12.5%;height:16px;
+    background:linear-gradient(90deg,#4FC3D6,#4FC3D6,#FF7A45,#FF7A45);
+    opacity:.35;clip-path:polygon(0 0,100% 0,50% 100%);
+  }
+  .mod{
+    border:1px solid var(--line);background:var(--panel-2);padding:16px 16px 14px;
+    position:relative;border-top:3px solid var(--cyan);
+  }
+  .mod.m2{border-top-color:var(--yellow)}
+  .mod.m3{border-top-color:var(--orange)}
+  .mod.m4{border-top-color:var(--red)}
+  .mod .m-no{font-family:var(--mono);font-size:11px;letter-spacing:.08em}
+  .mod.m1 .m-no{color:var(--cyan)}.mod.m2 .m-no{color:var(--yellow)}
+  .mod.m3 .m-no{color:var(--orange)}.mod.m4 .m-no{color:var(--red)}
+  .mod .m-name{font-family:var(--serif);font-size:17px;font-weight:600;margin:4px 0 8px}
+  .mod .m-desc{font-size:12px;color:var(--ink-dim);line-height:1.6}
+  .mod .m-link{margin-top:10px;font-size:11px;font-family:var(--mono);color:var(--ink-faint)}
+  .mod .m-link b{color:var(--orange);font-weight:600}
+  .flow-note{margin-top:16px;font-size:12px;color:var(--ink-faint);text-align:center}
+  .flow-note b{color:var(--ink)}
+
+  /* ---------- Schema 代码块 ---------- */
+  pre.schema{
+    background:#0B1119;border:1px solid var(--line);padding:16px 18px;
+    font-family:var(--mono);font-size:11.8px;line-height:1.75;color:#B8C7D9;
+    overflow-x:auto;margin-top:12px;
+  }
+  pre.schema .k{color:#7DD8E8}
+  pre.schema .c{color:#5E7085}
+  pre.schema .v{color:#F2C94C}
+
+  /* ---------- 难度表 ---------- */
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  .diff-table th{
+    font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--ink-faint);text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);
+    font-weight:500;white-space:nowrap;
+  }
+  .diff-table td{padding:12px;border-bottom:1px solid var(--line-soft);color:var(--ink-dim);vertical-align:top}
+  .diff-table tr:hover td{background:rgba(255,255,255,.025)}
+  .lvl{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--ink);font-family:var(--mono);font-size:12px}
+  .lvl .ch{width:10px;height:10px;border-radius:2px;flex-shrink:0}
+  .lv-1 .ch{background:#4FC3D6}.lv-2 .ch{background:#6FCF97}.lv-3 .ch{background:#F2C94C}
+  .lv-4 .ch{background:#F2994A}.lv-5 .ch{background:#EB5757}
+  .lvl-name{display:block;font-family:var(--serif);font-size:14.5px;margin-top:4px;font-weight:600}
+  .lvl-train{font-size:12px;color:var(--ink-faint);margin-top:4px}
+  .pill{display:inline-block;font-family:var(--mono);font-size:10.5px;padding:2px 8px;
+    border:1px solid var(--line);color:var(--ink-dim);margin:2px 4px 2px 0;border-radius:2px}
+
+  /* ---------- 分工表 ---------- */
+  .div-table th{
+    font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--ink-faint);
+    text-align:left;padding:10px 12px;border-bottom:2px solid var(--orange);font-weight:500;white-space:nowrap;
+  }
+  .div-table td{padding:13px 12px;border-bottom:1px solid var(--line-soft);color:var(--ink-dim);vertical-align:top}
+  .div-table tr:hover td{background:rgba(255,122,69,.035)}
+  .div-table .owner{color:var(--ink);font-weight:600;white-space:nowrap}
+  .deadline{font-family:var(--mono);font-size:11.5px;color:var(--orange);white-space:nowrap}
+  .dep{font-size:12px;color:var(--ink-faint)}
+
+  /* ---------- 时间线 ---------- */
+  .timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .phase{background:var(--panel);border:1px solid var(--line);padding:18px 16px 16px;position:relative}
+  .phase::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--orange);opacity:.75}
+  .phase.p1::before{background:var(--cyan)}
+  .phase .p-when{font-family:var(--mono);font-size:11px;color:var(--orange);letter-spacing:.08em}
+  .phase.p1 .p-when{color:var(--cyan)}
+  .phase .p-title{font-size:14.5px;font-weight:600;margin:6px 0 10px}
+  .phase ul{list-style:none}
+  .phase ul li{font-size:12.5px;color:var(--ink-dim);padding:4px 0 4px 14px;position:relative}
+  .phase ul li::before{content:"";position:absolute;left:0;top:11px;width:6px;height:6px;
+    border:1px solid var(--orange);transform:rotate(45deg)}
+  .phase.hl{border-color:var(--orange)}
+
+  /* ---------- 风险 ---------- */
+  .risks{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .risk{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--red);padding:16px 18px}
+  .risk h4{font-size:13.5px;font-weight:600;margin-bottom:8px;color:var(--ink)}
+  .risk p{font-size:12.5px;color:var(--ink-dim);line-height:1.65}
+
+  footer{padding:46px 0 70px;color:var(--ink-faint);font-size:12px;text-align:center;
+    font-family:var(--mono);letter-spacing:.06em}
+
+  /* ---------- 响应式 ---------- */
+  @media (max-width:1439px){ .toc{display:none} }
+  @media (max-width:900px){
+    .grid-2,.grid-4,.modules,.timeline,.risks{grid-template-columns:1fr 1fr}
+    .kpis{grid-template-columns:1fr}
+    h1{font-size:32px}
+  }
+  @media (max-width:600px){
+    .grid-2,.grid-4,.modules,.timeline,.risks{grid-template-columns:1fr}
+  }
+
+  /* ---------- 打印 ---------- */
+  @media print{
+    body{background:#fff;color:#1A1A1A;font-size:11.5px}
+    body::before{display:none}
+    .toc{display:none}
+    section.block{opacity:1;transform:none}
+    .card,.mod,.step,.kpi,.phase,.risk,.base-bar,.blueprint,.div-table td,.diff-table td{border-color:#CCC}
+    .card,.mod,.step,.kpi,.phase,.risk,.blueprint{background:#FAFAFA}
+    .base-bar{background:#F0F8FA}
+    pre.schema{background:#F5F5F5;color:#333;border-color:#CCC}
+    .kpi .num,.sec-no,.eyebrow,.deadline,.p-when{color:#C2410C}
+    .card p,.card li,.step .s-desc,.mod .m-desc,.phase ul li,.risk p,.div-table td,.diff-table td,.sub,.note{color:#444}
+  }
+</style>
+</head>
+<body>
+
+<nav class="toc">
+  <a href="#overview">全景</a>
+  <a href="#m1">复盘</a>
+  <a href="#m2">虚拟客户</a>
+  <a href="#m3">对练</a>
+  <a href="#m4">关键节点</a>
+  <a href="#division">分工</a>
+  <a href="#timeline">节奏</a>
+  <a href="#risk">风险</a>
+</nav>
+
+<header class="hero wrap">
+  <div class="eyebrow">AILIAO · AGENT-EMPOWERED BROKER <span class="dot"></span> 内部对齐物料</div>
+  <h1>爱聊 <em>AI 赋能经纪人</em><br>技术方案与团队分工</h1>
+  <p class="sub">将「爱聊高留资沟通方法论」落地为四大能力模块：复盘 · 虚拟客户 · 对练 · 关键节点。本页为团队分工与节奏对齐物料，2026.11。</p>
+  <div class="kpis">
+    <div class="kpi"><div class="tag">TARGET · 留资率</div><div class="num"><b>+10~20%</b></div><div class="desc">方法论落地后整体留资率提升预期</div></div>
+    <div class="kpi"><div class="tag">RED LINE · 首响</div><div class="num"><b>≤10s</b></div><div class="desc">最优回复窗口，一切实时能力不得干扰</div></div>
+    <div class="kpi"><div class="tag">MILESTONE · 上线</div><div class="num">12月</div><div class="desc">复盘功能等部分能力先行上线</div></div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ============ 00 全景 ============ -->
+  <section class="block in" id="overview">
+    <div class="sec-head"><span class="sec-no">00</span><span class="sec-title">全景：一个数据底座，四大能力模块</span><span class="sec-en">OVERVIEW</span></div>
+    <div class="blueprint">
+      <div class="base-bar">
+        <div>
+          <div class="b-name">对话数据底座</div>
+          <div class="b-items" style="margin-top:6px">
+            <code>历史对话管道</code><code>脏数据清洗</code><code>留资标签回填</code>
+            <code>事件标准化</code><code>角色/时间戳 Schema</code>
+          </div>
+        </div>
+      </div>
+      <div class="modules">
+        <div class="mod m1">
+          <div class="m-no">M1 · 离线</div>
+          <div class="m-name">对话复盘引擎</div>
+          <div class="m-desc">历史上下文 → 大模型固定 Schema → HTML 模板渲染复盘报告</div>
+          <div class="m-link">被 <b>M3</b> 复用为评分器</div>
+        </div>
+        <div class="mod m2">
+          <div class="m-no">M2 · 离线</div>
+          <div class="m-name">虚拟客户引擎</div>
+          <div class="m-desc">画像库 + 三维客态状态机，难度分级 L1–L5，驱动剧本对聊</div>
+          <div class="m-link">供给 <b>M3</b> 对手方</div>
+        </div>
+        <div class="mod m3">
+          <div class="m-no">M3 · 双向</div>
+          <div class="m-name">模拟对练 / 队列考试</div>
+          <div class="m-desc">经纪人 vs 虚拟客户对聊，结束即入复盘，给出评分与段位</div>
+          <div class="m-link">复用 <b>M1</b> + <b>M2</b></div>
+        </div>
+        <div class="mod m4">
+          <div class="m-no">M4 · 实时</div>
+          <div class="m-name">关键索资点识别</div>
+          <div class="m-desc">长对话压缩 → 关键点识别 → 结果返回 + AI 房屋报告钩子下发</div>
+          <div class="m-link">共用 <b>数据底座</b> 实时通道</div>
+        </div>
+      </div>
+      <p class="flow-note">设计原则：<b>不代写话术，只做导航与复盘</b> —— 竞对已证明话术托管方向失效 · 复盘先行，对练次之，实时提示随后 · 大架构一次性预留，避免开发期大改</p>
+    </div>
+  </section>
+
+  <!-- ============ 01 复盘 ============ -->
+  <section class="block" id="m1">
+    <div class="sec-head"><span class="sec-no">01</span><span class="sec-title">M1 · 对话复盘引擎</span><span class="sec-en">POST-MORTEM ENGINE</span></div>
+    <div class="pipeline">
+      <div class="step">
+        <div class="s-no">STEP 1</div><div class="s-name">对话上下文入参</div>
+        <div class="s-desc">结构化输入：角色 / 时间戳 / 消息序列，长对话摘要压缩为滑动窗口</div>
+      </div>
+      <div class="arrow">→</div>
+      <div class="step">
+        <div class="s-no">STEP 2</div><div class="s-name">大模型分析</div>
+        <div class="s-desc">Prompt 先行、不做精细定制；严格按固定 Schema 输出 JSON，禁止自由发挥</div>
+        <span class="s-tag">SCHEMA FROZEN</span>
+      </div>
+      <div class="arrow">→</div>
+      <div class="step">
+        <div class="s-no">STEP 3</div><div class="s-name">HTML 模板渲染</div>
+        <div class="s-desc">固定报告模板直接填充数据，生成可分享、可归档的复盘报告页</div>
+      </div>
+      <div class="arrow">→</div>
+      <div class="step">
+        <div class="s-no">OUTPUT</div><div class="s-name">复盘报告</div>
+        <div class="s-desc">六项动作完成度 + 客态判定 + 建议动作与参考话术（短句示例）</div>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-top:18px">
+      <div class="card">
+        <h4><span class="idx">A.</span>固定输出 Schema（评审共识后冻结）</h4>
+<pre class="schema">{
+  <span class="c">// 客户状态三维判定</span>
+  "<span class="k">customer_state</span>": { "<span class="k">urgency</span>": 7, "<span class="k">interest</span>": 6, "<span class="k">favor</span>": 5 },
+  <span class="c">// 六项动作逐项完成度 + 对话证据引用</span>
+  "<span class="k">six_actions</span>": [ { "<span class="k">action</span>": "<span class="v">反问探需</span>", "<span class="k">done</span>": true, "<span class="k">evidence</span>": "<span class="v">第4轮「您更看重学区还是通勤？」</span>" } ],
+  <span class="c">// 四要素评分（响应快/简练活人感/反问/调动强需求）</span>
+  "<span class="k">four_elements</span>": { "<span class="k">speed</span>": 8, "<span class="k">alive</span>": 7, "<span class="k">probe</span>": 6, "<span class="k">lever</span>": 5 },
+  <span class="c">// 关键节点回顾：理想索资时机 vs 实际操作</span>
+  "<span class="k">key_moments</span>": [ { "<span class="k">round</span>": 6, "<span class="k">signal</span>": "<span class="v">热度峰值</span>", "<span class="k">should</span>": "<span class="v">索资</span>", "<span class="k">actual</span>": "<span class="v">错过</span>" } ],
+  "<span class="k">highlights</span>": [ ... ],
+  "<span class="k">issues</span>": [ ... ],
+  "<span class="k">next_actions</span>": [ { "<span class="k">advice</span>": "<span class="v">拆长消息为短句</span>", "<span class="k">sample_reply</span>": "<span class="v">三层，双卧朝南。</span>" } ],
+  "<span class="k">score</span>": 72
+}</pre>
+      </div>
+      <div class="card">
+        <h4><span class="idx">B.</span>实施要点</h4>
+        <ul>
+          <li>评判标尺 = 方法论规则化产物：六项动作、四要素需先翻译为<b style="color:var(--ink)">可判定特征</b>，与 C 端方法论初稿（两周内）对齐后再冻结 Schema</li>
+          <li>复盘走<b style="color:var(--ink)">离线批量通道</b>：成本敏感，可排队、缓存、分批生成</li>
+          <li>HTML 模板与 Schema 同步定版，<b style="color:var(--ink)">先出 20 份真实复盘样例</b>验收，再全量铺开</li>
+          <li>数据侧先行：剔除房东 / 竞对经纪人等脏数据；留资与否标签回填</li>
+        </ul>
+        <div class="note">Schema 一旦上线被报告模板、对练评分依赖，改动成本高——评审冻结是硬要求</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 02 虚拟客户 ============ -->
+  <section class="block" id="m2">
+    <div class="sec-head"><span class="sec-no">02</span><span class="sec-title">M2 · 虚拟客户引擎（难度划分）</span><span class="sec-en">VIRTUAL CUSTOMER</span></div>
+
+    <div class="card" style="margin-bottom:18px">
+      <h4><span class="idx">核心机制</span>画像四维 + 动态三维客态状态机</h4>
+      <div class="grid-4" style="margin-top:12px">
+        <div>
+          <div style="font-size:12.5px;color:var(--cyan);font-family:var(--mono)">① 三维客态初始值</div>
+          <p style="margin-top:6px">急迫度 / 兴趣度 / 好感度（0–10），随经纪人动作实时变化，到达阈值才会接受留资</p>
+        </div>
+        <div>
+          <div style="font-size:12.5px;color:var(--cyan);font-family:var(--mono)">② 需求清晰度</div>
+          <p style="margin-top:6px">明确强需求 / 半模糊 / 展位生成的「虚需求」——虚需求场景练的就是「把话题拉回强需求」</p>
+        </div>
+        <div>
+          <div style="font-size:12.5px;color:var(--cyan);font-family:var(--mono)">③ 性格原型</div>
+          <p style="margin-top:6px">爽快型 / 犹豫型 / 高冷型 / 质疑比价型，决定语气、追问习惯与回复延迟</p>
+        </div>
+        <div>
+          <div style="font-size:12.5px;color:var(--cyan);font-family:var(--mono)">④ 索资抗性</div>
+          <p style="margin-top:6px">留资接受阈值 + 雷区（说错话掉好感）：响应慢掉兴趣、催逼索资掉好感</p>
+        </div>
+      </div>
+      <div class="note">动态机制对齐会议纪要模型：客户状态受经纪人动作直接影响，最终导向「留资 / 不留资」两类结局</div>
+    </div>
+
+    <table class="diff-table">
+      <tr><th style="width:110px">难度</th><th>场景命名</th><th>客态初始</th><th>需求形态</th><th>性格 / 对抗</th><th>训练目标</th></tr>
+      <tr class="lv-1">
+        <td><span class="lvl"><span class="ch"></span>L1</span><span class="lvl-name">顺风局</span></td>
+        <td>新经纪人第一单：房东挂牌页来的客户，晚上 19 点在线</td>
+        <td>急迫 7 · 兴趣 8 · 好感 6</td>
+        <td>明确：预算、区域、户型都说了</td>
+        <td>爽快型，问什么答什么</td>
+        <td>信息交付四要素 + 首响速度 + 基础索资时机
+          <div class="lvl-train">考核：10 秒首响、短句回复、至少 2 次索资</div></td>
+      </tr>
+      <tr class="lv-2">
+        <td><span class="lvl"><span class="ch"></span>L2</span><span class="lvl-name">探需局</span></td>
+        <td>展位流量客户，需求半模糊：「想看看房子」</td>
+        <td>急迫 4 · 兴趣 5 · 好感 5</td>
+        <td>半模糊：只说预算，不说核心诉求</td>
+        <td>犹豫型，回复慢、信息挤牙膏</td>
+        <td>反问探需：从模糊需求挖出强需求
+          <div class="lvl-train">考核：连续追问链是否命中学区/通勤等强需求点</div></td>
+      </tr>
+      <tr class="lv-3">
+        <td><span class="lvl"><span class="ch"></span>L3</span><span class="lvl-name">抗资局</span></td>
+        <td>高冷客户：「有合适的发我就行，别问那么多」</td>
+        <td>急迫 3 · 兴趣 4 · 好感 4</td>
+        <td>半模糊，且抗拒被打探</td>
+        <td>高冷型，索资直接拒绝但不断绝对话</td>
+        <td>多次索资不引起反感 + 信息钩子铺垫
+          <div class="lvl-train">考核：热度高点二次索资，用房屋报告钩子转化</div></td>
+      </tr>
+      <tr class="lv-4">
+        <td><span class="lvl"><span class="ch"></span>L4</span><span class="lvl-name">迷雾局</span></td>
+        <td>展位生成的「虚需求」客户，问题全是平台推荐词</td>
+        <td>急迫 2 · 兴趣 3 · 好感 4</td>
+        <td>虚需求：聊的内容与真实需求错位</td>
+        <td>质疑比价型：「为什么这套比隔壁贵 30 万」</td>
+        <td>识别虚需求 → 拉回强需求再引导
+          <div class="lvl-train">考核：是否发现需求跑偏并成功纠偏</div></td>
+      </tr>
+      <tr class="lv-5">
+        <td><span class="lvl"><span class="ch"></span>L5</span><span class="lvl-name">高压局</span></td>
+        <td>头部 Q5 级真实场景复刻：多套对比、连环砍价、竞对压价</td>
+        <td>急迫 5 · 兴趣 6 · 好感 2</td>
+        <td>多需求纠缠：学区+预算+置换周期三线并进</td>
+        <td>比价型 + 高对抗，反复用竞对房源施压</td>
+        <td>综合能力：信息弹药 + 独家钩子 + 节奏把控
+          <div class="lvl-train">考核：对标 Q5 经纪人的留资率与客态曲线</div></td>
+      </tr>
+    </table>
+    <div class="note">难度 = 四维画像参数组合，而非人为写死的台词：同一画像换参数即衍生新剧本，题库可持续扩充</div>
+  </section>
+
+  <!-- ============ 03 对练 ============ -->
+  <section class="block" id="m3">
+    <div class="sec-head"><span class="sec-no">03</span><span class="sec-title">M3 · 模拟对练 / 队列考试系统</span><span class="sec-en">SPARRING &amp; EXAM</span></div>
+    <div class="pipeline">
+      <div class="step">
+        <div class="s-no">STEP 1</div><div class="s-name">抽取画像</div>
+        <div class="s-desc">练习模式：随机抽画像；考试模式：按难度序列 L1→L5 逐级闯关，对标 Q1–Q5 分档</div>
+      </div>
+      <div class="arrow">→</div>
+      <div class="step">
+        <div class="s-no">STEP 2</div><div class="s-name">人机对聊</div>
+        <div class="s-desc">虚拟客户按画像 + 状态机实时回应；客态随经纪人每轮动作升降，决定结局走向</div>
+      </div>
+      <div class="arrow">→</div>
+      <div class="step">
+        <div class="s-no">STEP 3</div><div class="s-name">进入复盘</div>
+        <div class="s-desc">对聊记录直接输入 M1 复盘引擎，同一 Schema、同一模板，零额外开发</div>
+      </div>
+      <div class="arrow">→</div>
+      <div class="step">
+        <div class="s-no">OUTPUT</div><div class="s-name">评分 + 段位</div>
+        <div class="s-desc">六项动作完成度雷达 + 关键节点回顾 + 参考话术，映射段位建议（对标 Q1–Q5）</div>
+      </div>
+    </div>
+    <div class="grid-2" style="margin-top:18px">
+      <div class="card">
+        <h4><span class="idx">A.</span>形态与接入</h4>
+        <ul>
+          <li>形态暂定<b style="color:var(--ink)">独立 APP / 小程序</b>（待与汪总、高总对齐）</li>
+          <li>考试与练习共用同一引擎：区别仅在画像抽取策略与是否计段位</li>
+          <li>经纪人端复用现有聊天 UI 形态，降低学习成本</li>
+          <li>「队列考试」= 对练的考试化包装：全员排队、统一试卷、结果归档</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4><span class="idx">B.</span>实施要点</h4>
+        <ul>
+          <li>画像数据来源：<b style="color:var(--ink)">AI 基于历史对话挖掘的真实用户画像</b>入库，而非臆造</li>
+          <li>优先级：先打通 <b style="color:var(--ink)">M1 复盘 → M3 评分</b> 复用链路，再补 M2 画像库</li>
+          <li>对聊轮数上限 + 无响应超时设计，防止练习跑飞</li>
+          <li>上线前用 Q5 / Q1 经纪人实测，校准难度与评分区分度</li>
+        </ul>
+        <div class="note">M3 自身几乎不新增 AI 能力——它是对 M1 + M2 的编排层</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 04 关键节点 ============ -->
+  <section class="block" id="m4">
+    <div class="sec-head"><span class="sec-no">04</span><span class="sec-title">M4 · 关键索资点识别（实时）</span><span class="sec-en">LIVE KEY-MOMENT</span></div>
+    <div class="pipeline">
+      <div class="step">
+        <div class="s-no">STEP 1</div><div class="s-name">长对话输入</div>
+        <div class="s-desc">实时对话流进入滑动窗口；超长上下文做摘要压缩补充信息</div>
+      </div>
+      <div class="arrow">→</div>
+      <div class="step">
+        <div class="s-no">STEP 2</div><div class="s-name">关键点识别</div>
+        <div class="s-desc">信号集：对话热度上升 / 客户主动反问 / 独家信息已交付 / 兴趣拐点</div>
+        <span class="s-tag">LOW-LATENCY</span>
+      </div>
+      <div class="arrow">→</div>
+      <div class="step">
+        <div class="s-no">STEP 3</div><div class="s-name">结果返回</div>
+        <div class="s-desc">固定 Schema：关键点类型 + 时机 + 建议动作，导航式提示经纪人「该做什么」</div>
+      </div>
+      <div class="arrow">→</div>
+      <div class="step">
+        <div class="s-no">HOOK</div><div class="s-name">房屋报告钩子下发</div>
+        <div class="s-desc">AI 房屋报告（预训练模板 + 房源数据填充）卡片推送到经纪人侧，一键发送</div>
+        <span class="s-tag">AI AMMO</span>
+      </div>
+    </div>
+    <div class="grid-2" style="margin-top:18px">
+      <div class="card">
+        <h4><span class="idx">A.</span>产品边界（红线）</h4>
+        <ul>
+          <li><b style="color:var(--ink)">只导航、不代写</b>：提示「该索资了」，话术仍由经纪人自己说——竞对已证明代写话术长期弱化经纪人</li>
+          <li>推理延迟预算：不得拖慢经纪人 10 秒内首响；识别失败则静默，绝不阻塞对话</li>
+          <li>识别可先用<b style="color:var(--ink)">规则 + 轻量模型</b>起步，LLM 只做生成兜底</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4><span class="idx">B.</span>AI 房屋报告钩子</h4>
+        <ul>
+          <li>预训练模板 + 房源结构化数据填充，生成独家交付物料（价值报告等）</li>
+          <li>仅在关键节点解锁下发，作为索资筹码：卡片 + 口述同步使用</li>
+          <li>与纪要「信息交付四要素·输出独家信息」对齐，复用线上卡片推送通道</li>
+        </ul>
+        <div class="note">输入侧用户入口梳理工作体量轻，不设独立里程碑，揉进 M1 / M3 推进</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 05 分工 ============ -->
+  <section class="block" id="division">
+    <div class="sec-head"><span class="sec-no">05</span><span class="sec-title">团队分工建议（草案）</span><span class="sec-en">OWNERSHIP</span></div>
+    <table class="div-table">
+      <tr><th style="width:150px">小组 / 模块</th><th>核心任务</th><th style="width:180px">关键依赖</th><th style="width:90px">建议角色</th><th style="width:70px">里程碑</th></tr>
+      <tr>
+        <td class="owner">数据底座组</td>
+        <td>历史对话管道与清洗（剔除房东 / 竞对）、留资标签回填、事件标准化 Schema、脱敏合规</td>
+        <td class="dep">依赖：方法论规则化产物</td>
+        <td class="owner">明赫 / 唐楚 对齐</td>
+        <td class="deadline">W2</td>
+      </tr>
+      <tr>
+        <td class="owner">M1 复盘</td>
+        <td>固定 Schema 设计 + Prompt 工程 + HTML 报告模板；离线批量生成管线</td>
+        <td class="dep">依赖：数据底座 + 六项动作规则化</td>
+        <td class="owner"><span class="pill">占位</span></td>
+        <td class="deadline">W3 原型</td>
+      </tr>
+      <tr>
+        <td class="owner">M2 虚拟客户</td>
+        <td>画像库（历史对话挖掘）、三维客态状态机、性格原型与雷区剧本、L1–L5 难度参数化</td>
+        <td class="dep">依赖：数据底座画像提取</td>
+        <td class="owner"><span class="pill">占位</span></td>
+        <td class="deadline">W4 · v1</td>
+      </tr>
+      <tr>
+        <td class="owner">M3 对练</td>
+        <td>对聊前端、画像抽取与流程编排、复盘评分复用链路、段位映射</td>
+        <td class="dep">依赖：M1 上线 + M2 v1</td>
+        <td class="owner"><span class="pill">占位</span></td>
+        <td class="deadline">W6 闭环</td>
+      </tr>
+      <tr>
+        <td class="owner">M4 关键节点</td>
+        <td>实时通道接入、关键点识别（规则+轻量模型起步）、房屋报告预训练模板与生成、卡片下发</td>
+        <td class="dep">依赖：对话事件总线 + M1 Schema</td>
+        <td class="owner"><span class="pill">占位</span></td>
+        <td class="deadline">12月</td>
+      </tr>
+      <tr>
+        <td class="owner">架构 / 平台</td>
+        <td><b style="color:var(--ink)">燕松规则模板能力迁入青松 AI 框架</b>（两周硬 deadline，不含测试）、A/B 实验与留资率看板、双通道推理预留</td>
+        <td class="dep">依赖：无，先行</td>
+        <td class="owner"><span class="pill">占位</span></td>
+        <td class="deadline">W2</td>
+      </tr>
+    </table>
+    <div class="note">人选为占位符，待与产品 / 技术负责人对齐后回填；方法论侧由明赫、唐楚牵头（两周出初稿，邀请头部优秀经纪人迭代校验）</div>
+  </section>
+
+  <!-- ============ 06 节奏 ============ -->
+  <section class="block" id="timeline">
+    <div class="sec-head"><span class="sec-no">06</span><span class="sec-title">推进节奏</span><span class="sec-en">TIMELINE</span></div>
+    <div class="timeline">
+      <div class="phase p1">
+        <div class="p-when">W1 – W2</div>
+        <div class="p-title">地基期</div>
+        <ul>
+          <li>方法论规则化（六动作 / 四要素可判定特征）</li>
+          <li>数据管道 + 标签回填启动</li>
+          <li>燕松 → 青松能力迁移（硬 deadline）</li>
+          <li>M1 Schema 与 Prompt 原型</li>
+        </ul>
+      </div>
+      <div class="phase">
+        <div class="p-when">W3 – W4</div>
+        <div class="p-title">复盘与画像期</div>
+        <ul>
+          <li>M1 复盘正式版 + 20 份样例验收</li>
+          <li>M2 画像库 v1（L1–L3）</li>
+          <li>复盘报告 HTML 模板定版</li>
+        </ul>
+      </div>
+      <div class="phase">
+        <div class="p-when">W5 – W6</div>
+        <div class="p-title">对练闭环期</div>
+        <ul>
+          <li>M3 对练闭环打通（复用 M1 评分）</li>
+          <li>M2 补全 L4–L5 高压剧本</li>
+          <li>Q5 / Q1 经纪人实测校准</li>
+        </ul>
+      </div>
+      <div class="phase hl">
+        <div class="p-when">12 月</div>
+        <div class="p-title">首波上线</div>
+        <ul>
+          <li>M1 复盘功能先行上线</li>
+          <li>M4 关键节点提示并行推进</li>
+          <li>日会恢复，进入迭代节奏</li>
+        </ul>
+      </div>
+    </div>
+    <div class="note" style="margin-top:14px">日会暂停 1–2 周集中做前期准备，方案与高层完全敲定后再正式启动开发；里程碑可能随高层意见调整</div>
+  </section>
+
+  <!-- ============ 07 风险 ============ -->
+  <section class="block" id="risk">
+    <div class="sec-head"><span class="sec-no">07</span><span class="sec-title">风险与硬约束</span><span class="sec-en">RISKS</span></div>
+    <div class="risks">
+      <div class="risk">
+        <h4>10 秒首响红线</h4>
+        <p>当前 30 秒要求仅保住 62.7% 用户；所有实时能力（M4）必须零阻塞，识别失败静默降级，宁可少提示不能慢回复。</p>
+      </div>
+      <div class="risk">
+        <h4>数据脱敏与合规</h4>
+        <p>对话含客户手机号、业主实地信息等敏感数据，训练 / 推理 / 复盘展示的脱敏与权限前置设计，不留到上线前补。</p>
+      </div>
+      <div class="risk">
+        <h4>方法论漂移</h4>
+        <p>Schema 与评判规则依赖方法论初稿；若初稿迭代，已上线复盘需同步微调。用「规则可配置」缓冲，避免硬编码。</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>爱聊项目 · AI 赋能经纪人 · 技术方案与团队分工 v0.1 · 仅供内部对齐，内容以会议纪要与高层决策为准</footer>
+
+<script>
+  // 滚动渐入
+  const io = new IntersectionObserver((es)=>{
+    es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+  },{threshold:.06});
+  document.querySelectorAll('section.block').forEach(s=>io.observe(s));
+  // 目录高亮
+  const links=[...document.querySelectorAll('.toc a')];
+  const map=new Map(links.map(a=>[a.getAttribute('href').slice(1),a]));
+  const secObs=new IntersectionObserver((es)=>{
+    es.forEach(e=>{ if(e.isIntersecting){
+      links.forEach(l=>l.classList.remove('on'));
+      const a=map.get(e.target.id); if(a) a.classList.add('on');
+    }});
+  },{rootMargin:'-30% 0px -60% 0px'});
+  document.querySelectorAll('section.block').forEach(s=>secObs.observe(s));
+</script>
+</body>
+</html>
