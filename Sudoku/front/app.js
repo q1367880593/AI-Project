@@ -6,6 +6,7 @@ const refreshBtn = document.getElementById('refresh');
 const authorChipsEl = document.getElementById('authorChips');
 const statusChipsEl = document.getElementById('statusChips');
 const langSeg = document.getElementById('langSeg');
+const sortSeg = document.getElementById('sortSeg');
 const dialog = document.getElementById('solveDialog');
 const solveTitle = document.getElementById('solveTitle');
 const solveMin = document.getElementById('solveMin');
@@ -15,6 +16,7 @@ let ROWS = [];
 let authorFilter = '';
 let statusFilter = '';   // '' | 'done' | 'todo'
 let lang = 'cn';         // 'cn' | 'en'
+let sortDir = 'asc';      // 'asc' 正序 | 'desc' 倒序
 let query = '';
 let solveDate = '';      // 当前待标记的日期
 
@@ -30,7 +32,8 @@ function toast(msg) {
 
 function render() {
   const q = query.trim().toLowerCase();
-  const rows = ROWS.filter(r => {
+  const ordered = sortDir === 'desc' ? [...ROWS].reverse() : ROWS;
+  const rows = ordered.filter(r => {
     if (authorFilter && r.author !== authorFilter) return false;
     if (statusFilter === 'done' && !r.done) return false;
     if (statusFilter === 'todo' && r.done) return false;
@@ -141,6 +144,13 @@ langSeg.addEventListener('click', e => {
   if (!btn || btn.classList.contains('active')) return;  // 已是当前语言则不刷新
   lang = btn.dataset.lang;
   langSeg.querySelectorAll('button').forEach(b => b.classList.toggle('active', b === btn));
+  render();
+});
+sortSeg.addEventListener('click', e => {
+  const btn = e.target.closest('button[data-sort]');
+  if (!btn || btn.classList.contains('active')) return;  // 已是当前排序则不刷新
+  sortDir = btn.dataset.sort;
+  sortSeg.querySelectorAll('button').forEach(b => b.classList.toggle('active', b === btn));
   render();
 });
 authorChipsEl.addEventListener('click', e => {
