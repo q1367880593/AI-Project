@@ -1,0 +1,1451 @@
+[
+ {
+  "date": "2026/01/01",
+  "author": "Wild Bill",
+  "cn": "标准数独规则适用。此外，标有灰色箭头的格子所填数字必须在对应方向上再出现至少一次。",
+  "link": "https://sudokupad.app/73dfztfluh",
+  "slug": "73dfztfluh"
+ },
+ {
+  "date": "2026/01/02",
+  "author": "Philip Newman",
+  "cn": "标准数独规则适用。此外，温度计上的数字从泡出发严格增加。",
+  "link": "https://sudokupad.app/philip-newman/20260102-new-year-who-dis",
+  "slug": "20260102-new-year-who-dis"
+ },
+ {
+  "date": "2026/01/03",
+  "author": "clover！",
+  "cn": "标准数独规则适用。此外，紫色连番线上是一组不重复的连续数字，顺序任意。例如，一条四格长的连番线上可以是4352，但不能是5679或2312。",
+  "link": "https://sudokupad.app/vbgy2iciav",
+  "slug": "vbgy2iciav"
+ },
+ {
+  "date": "2026/01/04",
+  "author": "Wild Bill",
+  "cn": "标准数独规则适用。此外，字符“X”分隔的两个数字和为10，字符“V”分隔的两个数字和为5，全部可能的XV均有给出。",
+  "link": "https://sudokupad.app/jvat4h7knt",
+  "slug": "jvat4h7knt"
+ },
+ {
+  "date": "2026/01/05",
+  "author": "Philip Newman",
+  "cn": "标准数独规则适用。此外，白点分隔的两个数字是连续的（差为1），黑点分隔的两个数字是1:2的关系。并非可能的黑白点均有给出。",
+  "link": "https://sudokupad.app/philip-newman/20260105-kropki-magic",
+  "slug": "20260105-kropki-magic"
+ },
+ {
+  "date": "2026/01/06",
+  "author": "clover！",
+  "cn": "标准数独规则适用。此外，每根灰线上连续的三个数字必须是一个小数（123），一个中数（456）和一个大数（789）。",
+  "link": "https://sudokupad.app/ngrdc0ex7g",
+  "slug": "ngrdc0ex7g"
+ },
+ {
+  "date": "2026/01/07",
+  "author": "Wild Bill",
+  "cn": "标准数独规则适用。此外，每个虚线框中的数字之和等于框左上角出给的数。",
+  "link": "https://sudokupad.app/hagc2l9lk8",
+  "slug": "hagc2l9lk8"
+ },
+ {
+  "date": "2026/01/08",
+  "author": "Philip Newman",
+  "cn": "标准数独规则适用。此外，绿线上相邻两数之差大于等于5。",
+  "link": "https://sudokupad.app/philip-newman/20260108-brain-zaps",
+  "slug": "20260108-brain-zaps"
+ },
+ {
+  "date": "2026/01/09",
+  "author": "clover！",
+  "cn": "标准数独规则适用。此外，灰色圆圈中必须填入一个奇数。",
+  "link": "https://sudokupad.app/l3oe8lqwid",
+  "slug": "l3oe8lqwid"
+ },
+ {
+  "date": "2026/01/10",
+  "author": "Wild Bill",
+  "cn": "标准数独规则适用。此外，每对同颜色的L形区域中，相同位置所填数字相同。",
+  "link": "https://sudokupad.app/sumz3z11um",
+  "slug": "sumz3z11um"
+ },
+ {
+  "date": "2026/01/11",
+  "author": "Philip Newman",
+  "cn": "标准数独规则适用。",
+  "link": "https://sudokupad.app/philip-newman/20260111-a-32-digit-tour",
+  "slug": "20260111-a-32-digit-tour"
+ },
+ {
+  "date": "2026/01/11",
+  "author": "Philip Newman",
+  "cn": "标准数独规则适用。",
+  "link": "https://sudokupad.app/philip-newman/20260111-oceans-forty-five",
+  "slug": "20260111-oceans-forty-five"
+ },
+ {
+  "date": "2026/01/12",
+  "author": "clover！",
+  "cn": "标准数独规则适用。此外，灰色方形中必须填入一个偶数。",
+  "link": "https://sudokupad.app/np1bhgllwk",
+  "slug": "np1bhgllwk"
+ },
+ {
+  "date": "2026/01/13",
+  "author": "Wild Bill",
+  "cn": "标准数独规则适用。此外，水平竖直相邻的两个格子所填数不能是连续的（差为1），也不能是1:2的关系。",
+  "link": "https://sudokupad.app/3h79kher7p",
+  "slug": "3h79kher7p"
+ },
+ {
+  "date": "2026/01/14",
+  "author": "Philip Newman",
+  "cn": "标准数独规则适用。此外，每根温度计上的数字从泡出发严格增加。白点分隔的两个数字是连续的（差为1），黑点分隔的两个数字是1:2的关系。并非可能的黑白点均有给出。",
+  "link": "https://sudokupad.app/philip-newman/20260114-old-friends",
+  "slug": "20260114-old-friends"
+ },
+ {
+  "date": "2026/01/15",
+  "author": "clover！",
+  "cn": "标准数独规则适用。此外，填入的数字要满足不等号关系。",
+  "link": "https://sudokupad.app/7nyepn1507",
+  "slug": "7nyepn1507"
+ },
+ {
+  "date": "2026/01/16",
+  "author": "Wild Bill",
+  "cn": "标准数独规则适用。此外，每个白圆中的数字不能（！）出现在其周围的四个格子中。",
+  "link": "https://sudokupad.app/bill-murphy/20260116-exclusion-sudoku",
+  "slug": "20260116-exclusion-sudoku"
+ },
+ {
+  "date": "2026/01/17",
+  "author": "Philip Newman",
+  "cn": "标准数独规则适用。此外，杀手框中的数字不能重复，数字之和等于左上角给出的数。",
+  "link": "https://sudokupad.app/philip-newman/20260117-copycat-killer",
+  "slug": "20260117-copycat-killer"
+ },
+ {
+  "date": "2026/01/18",
+  "author": "clover！",
+  "cn": "标准数独规则适用。此外，每根箭头经过的数字的平均数等于对应圈中的数。",
+  "link": "https://sudokupad.app/s4b0psm0p5",
+  "slug": "s4b0psm0p5"
+ },
+ {
+  "date": "2026/01/19",
+  "author": "Wild Bill",
+  "cn": "标准数独规则适用。此外，圈中的数字表示其周围八格中有几种不同数字。",
+  "link": "https://sudokupad.app/fxjvp41pf9",
+  "slug": "fxjvp41pf9"
+ },
+ {
+  "date": "2026/01/20",
+  "author": "Philip Newman",
+  "cn": "标准数独规则适用。此外，如果数字D填在第C列的某个红色格子中，那么同行的数字C在第D列。箭头经过的数字之和等于对应圈中的数。",
+  "link": "https://sudokupad.app/philip-newman/20260120-column-like-i-see-em",
+  "slug": "20260120-column-like-i-see-em"
+ },
+ {
+  "date": "2026/01/21",
+  "author": "clover！",
+  "cn": "标准数独规则适用。此外，盘面外的数字线索等于对应方向上挨着9的全部数字之和。例如，R8C7和R8C9所填数字和为6。如果该方向上只有一个数字挨着9，那么盘面外线索就等于这个数字。",
+  "link": "https://sudokupad.app/hg7w6ib4pj",
+  "slug": "hg7w6ib4pj"
+ },
+ {
+  "date": "2026/01/22",
+  "author": "Wild Bill",
+  "cn": "标准数独规则适用。此外，大白圆中的数字必须至少在其周围四格中出现一次。杀手框中的数字不能重复，且数字之和等于左上角所给数。",
+  "link": "https://sudokupad.app/4tuj9tfu1s",
+  "slug": "4tuj9tfu1s"
+ },
+ {
+  "date": "2026/01/23",
+  "author": "Philip Newman",
+  "cn": "标准数独规则适用。此外，盘面外的线索既是X和，又是三明治。X和：盘面外线索等于对应方向上前X个数字之和，其中X是对应方向上第一个数字。三明治：盘面外线索等于对应方向上夹在1和9之间的全部数字之和，不包括1和9。例如，8|341269578就是一个合法的序列。",
+  "link": "https://sudokupad.app/philip-newman/20260123-pop-quiz",
+  "slug": "20260123-pop-quiz"
+ },
+ {
+  "date": "2026/01/24",
+  "author": "clover！",
+  "cn": "标准数独规则适用。此外，盘面外的数字线索给出了对应方向上全部恰好挨着两个偶数的数字。",
+  "link": "https://sudokupad.app/bpv4vqz1ek",
+  "slug": "bpv4vqz1ek"
+ },
+ {
+  "date": "2026/01/25",
+  "author": "Wild Bill",
+  "cn": "标准数独规则适用。此外，两条对角线上数字不能重复。",
+  "link": "https://sudokupad.app/5j5tezqbcp",
+  "slug": "5j5tezqbcp"
+ },
+ {
+  "date": "2026/01/26",
+  "author": "Philip Newman",
+  "cn": "标准数独规则适用。此外，绿线上相邻两数之差大于等于5。",
+  "link": "https://sudokupad.app/philip-newman/20260126-this-murmur-coil",
+  "slug": "20260126-this-murmur-coil"
+ },
+ {
+  "date": "2026/01/27",
+  "author": "clover！",
+  "cn": "标准数独规则适用。此外，橙色圆圈必须填123中的一个，蓝色方形必须填456中的一个。",
+  "link": "https://sudokupad.app/91hjje59iz",
+  "slug": "91hjje59iz"
+ },
+ {
+  "date": "2026/01/28",
+  "author": "Wild Bill",
+  "cn": "标准数独规则适用。此外，每根线由一组数重复出现得到。这组数必须至少重复一次，且每次重复这组数都完整出现。例如一根线上可以是111,121212,123123，但不能是1234123。",
+  "link": "https://sudokupad.app/o6o6cepboi",
+  "slug": "o6o6cepboi"
+ },
+ {
+  "date": "2026/01/29",
+  "author": "Philip Newman",
+  "cn": "标准数独规则适用。此外，黑点分隔的两个数是1:2的关系。并非可能的黑点均有给出。",
+  "link": "https://sudokupad.app/philip-newman/20260129-half",
+  "slug": "20260129-half"
+ },
+ {
+  "date": "2026/01/30",
+  "author": "clover！",
+  "cn": "标准数独规则适用。此外，盘面外的线索数字必须出现在对应方向的前三格中，且是前三格所填数字的中位数。例如，第二列上方的线索4说明R123C2中有一个数字是4，有一个数字小于4，有一个数字大于4。",
+  "link": "https://sudokupad.app/6vdz8xw3xd",
+  "slug": "6vdz8xw3xd"
+ },
+ {
+  "date": "2026/01/31",
+  "author": "Wild Bill",
+  "cn": "标准数独规则适用。此外，圈中的数字表示从它伸出的全部箭头经过的不同数字个数。例如，一根经过124的箭头圈中是3，那么它伸出的所有箭头只能填124。",
+  "link": "https://sudokupad.app/yr6f4l2a6l",
+  "slug": "yr6f4l2a6l"
+ },
+ {
+  "date": "2026/02/01",
+  "author": "Philip Newman",
+  "cn": "标准数独规则适用。此外，两条对角线上数字不重复。",
+  "link": "https://sudokupad.app/philip-newman/20260201-givens-galore",
+  "slug": "20260201-givens-galore"
+ },
+ {
+  "date": "2026/02/02",
+  "author": "clover！",
+  "cn": "标准数独规则适用。此外，每个宫内全部灰色的格子要么都是奇数，要么都是偶数。",
+  "link": "https://sudokupad.app/rf70moci2f",
+  "slug": "rf70moci2f"
+ },
+ {
+  "date": "2026/02/03",
+  "author": "Wild Bill",
+  "cn": "标准数独规则适用。",
+  "link": "https://sudokupad.app/lrgw37glse",
+  "slug": "lrgw37glse"
+ },
+ {
+  "date": "2026/02/04",
+  "author": "Philip Newman",
+  "cn": "标准数独规则适用。此外，箭头经过的数字之和等于对应圈中的数。",
+  "link": "https://sudokupad.app/philip-newman/20260204-arrow-there",
+  "slug": "20260204-arrow-there"
+ },
+ {
+  "date": "2026/02/05",
+  "author": "clover！",
+  "cn": "标准数独规则适用。此外，每个灰色的3x3区域中恰有四种不同的数字。",
+  "link": "https://sudokupad.app/7w0ndh8o5c",
+  "slug": "7w0ndh8o5c"
+ },
+ {
+  "date": "2026/02/06",
+  "author": "Wild Bill",
+  "cn": "标准数独规则适用。此外，箭头方向上前若干个数字之和等于箭头所在格中的数字，每个箭头单独计算。例如，因为R4C2有一个向上的箭头，所以R3C2、R3C2加R2C2、R3C2加R2C2加R1C2中有一个是4。",
+  "link": "https://sudokupad.app/63m3k33x8z",
+  "slug": "63m3k33x8z"
+ },
+ {
+  "date": "2026/02/07",
+  "author": "Philip Newman",
+  "cn": "标准数独规则适用。此外，每根紫线上是一组不重复的连续数字，顺序任意。例如，一根四格长的紫线上可以是4352，但不能是5679或2312。",
+  "link": "https://sudokupad.app/philip-newman/20260207-series-business",
+  "slug": "20260207-series-business"
+ },
+ {
+  "date": "2026/02/08",
+  "author": "clover！",
+  "cn": "标准数独规则适用。此外，白点分隔的两个数字是连续的（差为1），并非可能的白点均有给出。",
+  "link": "https://sudokupad.app/re17o253pw",
+  "slug": "re17o253pw"
+ },
+ {
+  "date": "2026/02/09",
+  "author": "Wild Bill",
+  "cn": "标准数独规则适用。此外，每个白圆对角的两对数字，以白圆中的运算符号，计算结果均为白圆中所给数字。例如。R1C3和R2C4相乘，R1C4与R2C3相乘，结果均为36。",
+  "link": "https://sudokupad.app/i92wwajhek",
+  "slug": "i92wwajhek"
+ },
+ {
+  "date": "2026/02/10",
+  "author": "Philip Newman",
+  "cn": "标准数独规则适用。此外，绿线上相邻两数之差大于等于5，橙线上相邻两数之差大于等于4。",
+  "link": "https://sudokupad.app/philip-newman/20260210-silent-but-flowery",
+  "slug": "20260210-silent-but-flowery"
+ },
+ {
+  "date": "2026/02/11",
+  "author": "clover！",
+  "cn": "标准数独规则适用。此外，盘面中线索表示相邻两个数字乘积的十位，例如，78之间可以有线索5，因为7 x 8 = 56。",
+  "link": "https://sudokupad.app/ck9j1oe9s0",
+  "slug": "ck9j1oe9s0"
+ },
+ {
+  "date": "2026/02/12",
+  "author": "Wild Bill",
+  "cn": "标准数独规则适用。此外，每个灰色的3x3区域也是一组1-9。",
+  "link": "https://sudokupad.app/v76hrs22sv",
+  "slug": "v76hrs22sv"
+ },
+ {
+  "date": "2026/02/13",
+  "author": "Philip Newman",
+  "cn": "标准数独规则适用。此外，灰色方形中填偶数。",
+  "link": "https://sudokupad.app/philip-newman/20260213-valentines-even",
+  "slug": "20260213-valentines-even"
+ },
+ {
+  "date": "2026/02/14",
+  "author": "clover！",
+  "cn": "标准数独规则适用。此外，盘面外的数字线索表示对应方向上前若干个数字之和，直到加到第一个奇数或偶数为止（这个数本身是被算入求和的），解题者需自行判断停在奇数还是偶数。例如，第二行13的线索可能是643，或73，等等。如果盘面外线索是一位数，有可能表示看到了第一个数就停止。",
+  "link": "https://sudokupad.app/n37k876d9w",
+  "slug": "n37k876d9w"
+ },
+ {
+  "date": "2026/02/15",
+  "author": "Wild Bill",
+  "cn": "标准数独规则适用。此外，每根灰线上的数字严格位于两端圈中的数字之间（不能取等）。",
+  "link": "https://sudokupad.app/xhg8secp0l",
+  "slug": "xhg8secp0l"
+ },
+ {
+  "date": "2026/02/16",
+  "author": "Philip Newman",
+  "cn": "标准数独规则适用。此外，每根桃色的线上，任意连续的三个数字必须一个是小数（123），一个是中数（456），一个是大数（789）。每根蓝绿色的线上，任意连续的三个数字必须模3不同余，即一个来自147,一个来自258，一个来自369。",
+  "link": "https://sudokupad.app/philip-newman/20260216-birbs-of-paradise",
+  "slug": "20260216-birbs-of-paradise"
+ },
+ {
+  "date": "2026/02/17",
+  "author": "clover！",
+  "cn": "标准数独规则适用。此外，杀手框中的数字不能重复，且数字之和等于左上角给出的数。",
+  "link": "https://sudokupad.app/jwtpbfb1ox",
+  "slug": "jwtpbfb1ox"
+ },
+ {
+  "date": "2026/02/18",
+  "author": "Wild Bill",
+  "cn": "标准数独规则适用。此外，杀手框中的数字不能重复，且数字之和等于左上角给出的数。",
+  "link": "https://sudokupad.app/iwvyj42m3y",
+  "slug": "iwvyj42m3y"
+ },
+ {
+  "date": "2026/02/19",
+  "author": "Philip Newman",
+  "cn": "标准数独规则适用。此外，灰色圆圈中填奇数。",
+  "link": "https://sudokupad.app/philip-newman/20260219-an-odd-coincidence",
+  "slug": "20260219-an-odd-coincidence"
+ },
+ {
+  "date": "2026/02/20",
+  "author": "clover！",
+  "cn": "标准数独规则适用。此外，慢热温度计上的数字从泡出发单调不减，如果数独规则允许，可以保持不变。",
+  "link": "https://sudokupad.app/8kdhk7rfr1",
+  "slug": "8kdhk7rfr1"
+ },
+ {
+  "date": "2026/02/21",
+  "author": "Wild Bill",
+  "cn": "标准数独规则适用。此外，每个框左上角的三个数字中，恰有两个出现在框里。",
+  "link": "https://sudokupad.app/dj4ini56n0",
+  "slug": "dj4ini56n0"
+ },
+ {
+  "date": "2026/02/22",
+  "author": "Philip Newman",
+  "cn": "标准数独规则适用。此外，白点分隔的两个数字差为2，黑点分割的两个数字是1:2的关系。并非可能的黑白点均有给出。",
+  "link": "https://sudokupad.app/philip-newman/20260222-yours-twoly",
+  "slug": "20260222-yours-twoly"
+ },
+ {
+  "date": "2026/02/23",
+  "author": "clover！",
+  "cn": "标准数独规则适用。此外，所有有数字线索的格子所填数字与该线索差为1。例如，一个有线索4的格子可以填3或5。",
+  "link": "https://sudokupad.app/je75ifqyg9",
+  "slug": "je75ifqyg9"
+ },
+ {
+  "date": "2026/02/24",
+  "author": "Wild Bill",
+  "cn": "标准数独规则适用。此外，白点分隔的两个数字是连续的（差为1），并非可能的白点均有给出。",
+  "link": "https://sudokupad.app/153z66bn7g",
+  "slug": "153z66bn7g"
+ },
+ {
+  "date": "2026/02/25",
+  "author": "Philip Newman",
+  "cn": "标准数独规则适用。此外，白点分隔的两个数字差为3，黑点分割的两个数字是1:3的关系。并非可能的黑白点均有给出。",
+  "link": "https://sudokupad.app/philip-newman/20260226-threes-allowed",
+  "slug": "20260226-threes-allowed"
+ },
+ {
+  "date": "2026/02/26",
+  "author": "clover！",
+  "cn": "标准数独规则适用。此外，箭头经过的数字之和等于对应圈中的数字。",
+  "link": "https://sudokupad.app/w8twqcnp2y",
+  "slug": "w8twqcnp2y"
+ },
+ {
+  "date": "2026/02/27",
+  "author": "Wild Bill",
+  "cn": "标准数独规则适用。此外，箭头经过的数字之和比对应圈中的数字大1或小1。",
+  "link": "https://sudokupad.app/4r2e4l96w1",
+  "slug": "4r2e4l96w1"
+ },
+ {
+  "date": "2026/02/28",
+  "author": "Philip Newman",
+  "cn": "标准数独规则适用。此外，白点分隔的两个数字差为4，黑点分割的两个数字是1:4的关系。并非可能的黑白点均有给出。杀手框中的数字不能重复，且数字之和等于框左上角所给数。",
+  "link": "https://sudokupad.app/philip-newman/20260228-fourcing-a-theme",
+  "slug": "20260228-fourcing-a-theme"
+ },
+ {
+  "date": "2026/03/01",
+  "author": "clover！",
+  "cn": "标准数独规则适用。此外，每根线经过的数字必须严格位于两端圈中的数字之间。例如，如果两个圈分别是3和7，那么线上只能填45或6。如果其他规则允许，线上数字可以重复。",
+  "link": "https://sudokupad.app/8i18ji3i58",
+  "slug": "8i18ji3i58"
+ },
+ {
+  "date": "2026/03/02",
+  "author": "Wild Bill",
+  "cn": "标准数独规则适用。此外，白点分隔的两个数字是连续的（差为1），并非可能的白点都有给出。每个杀手框中的数字之和等于左上角所给数。",
+  "link": "https://sudokupad.app/4mte18ejl4",
+  "slug": "4mte18ejl4"
+ },
+ {
+  "date": "2026/03/03",
+  "author": "Philip Newman",
+  "cn": "标准数独规则适用。此外，橙色圆圈中只能填小数（123），蓝色方形中只能填中数（456），绿色菱形中只能填大数（789）。",
+  "link": "https://sudokupad.app/philip-newman/20260303-partial-trio-v2",
+  "slug": "20260303-partial-trio-v2"
+ },
+ {
+  "date": "2026/03/04",
+  "author": "clover！",
+  "cn": "标准数独规则适用。此外，每根温度计上的数字从泡出发严格增加。",
+  "link": "https://sudokupad.app/1m03e5hx0h",
+  "slug": "1m03e5hx0h"
+ },
+ {
+  "date": "2026/03/05",
+  "author": "Wild Bill",
+  "cn": "标准数独规则适用。此外，每个杀手框左上角的三个数字中，必须恰好有两个出现在框内。",
+  "link": "https://sudokupad.app/lgih5qwoi1",
+  "slug": "lgih5qwoi1"
+ },
+ {
+  "date": "2026/03/06",
+  "author": "Philip Newman",
+  "cn": "标准数独规则适用。",
+  "link": "https://sudokupad.app/philip-newman/20260306-a-sudoku-themed-sudoku",
+  "slug": "20260306-a-sudoku-themed-sudoku"
+ },
+ {
+  "date": "2026/03/07",
+  "author": "clover！",
+  "cn": "标准数独规则适用。此外，每个黑点中的数字表示其两边数字的商。例如，一个写有3的黑点，其两边数字是1:3的关系，可以是13、26或39。",
+  "link": "https://sudokupad.app/k3ue1uwx6g",
+  "slug": "k3ue1uwx6g"
+ },
+ {
+  "date": "2026/03/08",
+  "author": "Wild Bill",
+  "cn": "标准数独规则适用。此外，每根紫色的线上，到中间格子距离相等的两个格子所填数字之和等于中间格子所填数字。例如r2c4+r3c3=r1c3+r2c2=r2c3。",
+  "link": "https://sudokupad.app/fcv7dchafl",
+  "slug": "fcv7dchafl"
+ },
+ {
+  "date": "2026/03/09",
+  "author": "Philip Newman",
+  "cn": "标准数独规则适用。此外，虚线框中的数字不能重复，且数字之和等于左上角所给数。",
+  "link": "https://sudokupad.app/philip-newman/20260309-all-is-fourgiven",
+  "slug": "20260309-all-is-fourgiven"
+ },
+ {
+  "date": "2026/03/10",
+  "author": "clover！",
+  "cn": "标准数独规则适用。此外，在每个灰色的宫中画一条线经过整个宫，线只能水平竖直移动，不能离开这个宫，线上1-9按顺序出现。",
+  "link": "https://sudokupad.app/pbij73ar9c",
+  "slug": "pbij73ar9c"
+ },
+ {
+  "date": "2026/03/11",
+  "author": "Wild Bill",
+  "cn": "标准数独规则适用。此外，每根紫色的线上，到中间格子距离相等的两个格子所填数字之和等于中间格子所填数字。所有线在交叉的地方均直行，没有拐弯。",
+  "link": "https://sudokupad.app/x68l9nzfsm",
+  "slug": "x68l9nzfsm"
+ },
+ {
+  "date": "2026/03/12",
+  "author": "Philip Newman",
+  "cn": "标准数独规则适用。此外，每根慢热温度计上数字从泡出发单调不减，可以增加或保持不变。",
+  "link": "https://sudokupad.app/philip-newman/20260312-good-grief",
+  "slug": "20260312-good-grief"
+ },
+ {
+  "date": "2026/03/13",
+  "author": "clover！",
+  "cn": "标准数独规则适用。此外，盘面外箭头线索的意思是，该方向前三个数字沿箭头方向是递增的。例如，第四行左边朝左的的箭头要求R4C1 > R4C2 > R4C3，第九行左边朝右的箭头要求R9C1 < R9C2 < R9C3。并非可能的箭头均有给出。",
+  "link": "https://sudokupad.app/d227bdw448",
+  "slug": "d227bdw448"
+ },
+ {
+  "date": "2026/03/14",
+  "author": "Wild Bill",
+  "cn": "标准数独规则适用。此外，每根温度计上的数字从泡出发严格增加。",
+  "link": "https://sudokupad.app/15jmpzmbnx",
+  "slug": "15jmpzmbnx"
+ },
+ {
+  "date": "2026/03/15",
+  "author": "Philip Newman",
+  "cn": "标准数独规则适用。此外，字符“X”分隔的两个数字和为10，字符“V”分隔的两个数字和为5，并非可能的XV均有给出。",
+  "link": "https://sudokupad.app/philip-newman/20260315-a-2",
+  "slug": "20260315-a-2"
+ },
+ {
+  "date": "2026/03/16",
+  "author": "clover！",
+  "cn": "标准数独规则适用。此外，每根紫线上是一组不重复的连续数字，顺序任意。例如，一根四格长的紫线上可以是4352，但不能是5679或2312。",
+  "link": "https://sudokupad.app/0ixla1fk6j",
+  "slug": "0ixla1fk6j"
+ },
+ {
+  "date": "2026/03/17",
+  "author": "Wild Bill",
+  "cn": "标准数独规则适用。此外，箭头方向上前若干个数字之和等于箭头所在格中的数字，每个箭头单独计算。",
+  "link": "https://sudokupad.app/au8h5psjfg",
+  "slug": "au8h5psjfg"
+ },
+ {
+  "date": "2026/03/18",
+  "author": "Philip Newman",
+  "cn": "标准数独规则适用。此外，每根线上数字要构成等差数列，即每对相邻的数字之差相等。",
+  "link": "https://sudokupad.app/philip-newman/2026-03-18-easy-as-17-42-67-v2",
+  "slug": "2026-03-18-easy-as-17-42-67-v2"
+ },
+ {
+  "date": "2026/03/19",
+  "author": "clover！",
+  "cn": "标准数独规则适用。此外，盘面外数字表示对应方向上有多少对相邻格子填入了连续的数字（差为1）。",
+  "link": "https://sudokupad.app/p4smpvpuj2",
+  "slug": "p4smpvpuj2"
+ },
+ {
+  "date": "2026/03/20",
+  "author": "Wild Bill",
+  "cn": "标准数独规则适用。此外，每根桃色的线上，任意连续的三个数字必须一个是小数（123），一个是中数（456），一个是大数（789）。",
+  "link": "https://sudokupad.app/rrn7q20y8v",
+  "slug": "rrn7q20y8v"
+ },
+ {
+  "date": "2026/03/21",
+  "author": "Philip Newman",
+  "cn": "标准数独规则适用。此外，国际象棋中马的一步对应的两个格子所填数字不能相同。",
+  "link": "https://sudokupad.app/philip-newman/20260321-engys-negativity-2-ur",
+  "slug": "20260321-engys-negativity-2-ur"
+ },
+ {
+  "date": "2026/03/21",
+  "author": "Philip Newman",
+  "cn": "标准数独规则适用。此外，国际象棋中马的一步对应的两个格子所填数字不能相同。",
+  "link": "https://sudokupad.app/philip-newman/20260321-engys-negativity-tour-bonus",
+  "slug": "20260321-engys-negativity-tour-bonus"
+ },
+ {
+  "date": "2026/03/22",
+  "author": "clover！",
+  "cn": "标准数独规则适用。此外，盘面外数字表示对应斜向方向上前X个数字之和，其中X是对应方向上第一个数字。若计数前X个数字时已触碰网格边缘，则90°反弹继续计算。例如第三行右侧的线索9和R2C9=3表示R2C9 + R1C8 + R2C7 = 9。",
+  "link": "https://sudokupad.app/h5p3lnhgfa",
+  "slug": "h5p3lnhgfa"
+ },
+ {
+  "date": "2026/03/23",
+  "author": "Wild Bill",
+  "cn": "标准数独规则适用。此外，灰色格子所填的数比其上下左右相邻的白色格子中所填的数都大。",
+  "link": "https://sudokupad.app/nj1vdls1bm",
+  "slug": "nj1vdls1bm"
+ },
+ {
+  "date": "2026/03/24",
+  "author": "Philip Newman",
+  "cn": "标准数独规则适用。此外，国际象棋中王的一步对应的两个格子所填数字不能相同。",
+  "link": "https://sudokupad.app/philip-newman/20260324-engy-engy-revolution",
+  "slug": "20260324-engy-engy-revolution"
+ },
+ {
+  "date": "2026/03/25",
+  "author": "clover！",
+  "cn": "标准数独规则适用。此外，灰色格子所填数字比其所在行左边的提示数和其所在列上方的提示数都要大。",
+  "link": "https://sudokupad.app/ecw1ya4yxn",
+  "slug": "ecw1ya4yxn"
+ },
+ {
+  "date": "2026/03/26",
+  "author": "Wild Bill",
+  "cn": "标准数独规则适用。此外，盘面外线索数表示对应方向上第一格和第二格所填数字之和，或第二格和第三格所填数字之和。",
+  "link": "https://sudokupad.app/s5414d1ymr",
+  "slug": "s5414d1ymr"
+ },
+ {
+  "date": "2026/03/27",
+  "author": "Philip Newman",
+  "cn": "标准数独规则适用。此外，黑点分隔的两个数字是1:2的关系，并非可能的黑点均有给出。如果两个相邻的格子之间没有黑点，则它们的所填数字不能是连续的（差为1），1和2可以在有黑点的地方相邻。",
+  "link": "https://sudokupad.app/philip-newman/20260327-partial-pairs",
+  "slug": "20260327-partial-pairs"
+ },
+ {
+  "date": "2026/03/28",
+  "author": "clover！",
+  "cn": "在每个格子中填入数字1-9中的一个，使得每行每列和每个粗线围出的宫中数字1-9不重复，同时九个灰格中也是数字1-9不重复。",
+  "link": "https://sudokupad.app/gdzolxtzok",
+  "slug": "gdzolxtzok"
+ },
+ {
+  "date": "2026/03/29",
+  "author": "Wild Bill",
+  "cn": "标准数独规则适用。此外，同颜色同形状的两个区域在相同位置上所填数字相同（没有旋转）。",
+  "link": "https://sudokupad.app/gdsmnii13o",
+  "slug": "gdsmnii13o"
+ },
+ {
+  "date": "2026/03/30",
+  "author": "Philip Newman",
+  "cn": "标准数独规则适用。此外，灰色方形中必须填偶数。任意一个2x2区域，不能恰好一个对角全是奇数而另一个对角全是偶数。",
+  "link": "https://sudokupad.app/philip-newman/20260330-dont-fear-the-hat-man",
+  "slug": "20260330-dont-fear-the-hat-man"
+ },
+ {
+  "date": "2026/03/31",
+  "author": "clover！",
+  "cn": "标准数独规则适用。此外，每根箭头经过的数字之和等于对应圈中的数。此外，每根箭头经过的数，连同圈中的数，是奇偶交替的。",
+  "link": "https://sudokupad.app/zifanzhtfx",
+  "slug": "zifanzhtfx"
+ },
+ {
+  "date": "2026/04/01",
+  "author": "Wild Bill",
+  "cn": "标准数独规则适用。此外，白点分隔的两个数是连续的（差为1），黑点分割的两个数字是1:2的关系。若一个宫的背景图中有二轮交通工具，则这个宫中的黑白点均已给出。跨越宫边界线的数对没有全标限制。",
+  "link": "https://sudokupad.app/u78lg0pn6r",
+  "slug": "u78lg0pn6r"
+ },
+ {
+  "date": "2026/04/01",
+  "author": "clover！",
+  "cn": "标准数独规则适用。将第二个题的R2C5填到第一个题的R1C1，将第三个题的R1C9填到第二个题的R5C2，将第一个题的R9C9填到第三个题的R7C3。",
+  "link": "https://sudokupad.app/gtzenr9gyi",
+  "slug": "gtzenr9gyi"
+ },
+ {
+  "date": "2026/04/01",
+  "author": "clover！",
+  "cn": "标准数独规则适用。将第二个题的R2C5填到第一个题的R1C1，将第三个题的R1C9填到第二个题的R5C2，将第一个题的R9C9填到第三个题的R7C3。",
+  "link": "https://sudokupad.app/hsy1a8qxnt",
+  "slug": "hsy1a8qxnt"
+ },
+ {
+  "date": "2026/04/01",
+  "author": "clover！",
+  "cn": "标准数独规则适用。将第二个题的R2C5填到第一个题的R1C1，将第三个题的R1C9填到第二个题的R5C2，将第一个题的R9C9填到第三个题的R7C3。",
+  "link": "https://sudokupad.app/kawqjo7vjo",
+  "slug": "kawqjo7vjo"
+ },
+ {
+  "date": "2026/04/02",
+  "author": "Wild Bill",
+  "cn": "标准数独规则适用。",
+  "link": "https://sudokupad.app/79qt4pbvw2",
+  "slug": "79qt4pbvw2"
+ },
+ {
+  "date": "2026/04/03",
+  "author": "Philip Newman",
+  "cn": "标准数独规则适用。",
+  "link": "https://sudokupad.app/philip-newman/20260403-happy-little-too-soon",
+  "slug": "20260403-happy-little-too-soon"
+ },
+ {
+  "date": "2026/04/04",
+  "author": "clover！",
+  "cn": "标准数独规则适用。此外，每个菱形中的数字表示其所在区域的面积。一个区域是指全部所填数字同奇偶的、水平竖直连通的格子。例如一个菱形中的4表示恰好有四个偶数水平竖直连通。",
+  "link": "https://sudokupad.app/lte0wsz2f0",
+  "slug": "lte0wsz2f0"
+ },
+ {
+  "date": "2026/04/05",
+  "author": "Wild Bill",
+  "cn": "标准数独规则适用。此外，灰线上相邻两个格子所填数字连续（差为1）。如果其他规则允许，灰线上数字可以重复。",
+  "link": "https://sudokupad.app/zfxm84uzaf",
+  "slug": "zfxm84uzaf"
+ },
+ {
+  "date": "2026/04/06",
+  "author": "Philip Newman",
+  "cn": "标准数独规则适用。此外，每根温度计上的数字从泡出发严格增加。",
+  "link": "https://sudokupad.app/philip-newman/20260406-free-threes",
+  "slug": "20260406-free-threes"
+ },
+ {
+  "date": "2026/04/07",
+  "author": "clover！",
+  "cn": "标准数独规则适用。此外，每根箭头经过的数字之和小于等于对应圈中的数字。",
+  "link": "https://sudokupad.app/x3vaaz5po6",
+  "slug": "x3vaaz5po6"
+ },
+ {
+  "date": "2026/04/08",
+  "author": "Wild Bill",
+  "cn": "标准数独规则适用。此外，每个菱形中的数字表示其所在区域的面积。一个区域是指全部所填数字同奇偶的、水平竖直连通的格子。例如一个菱形中的4表示恰好有四个偶数水平竖直连通。",
+  "link": "https://sudokupad.app/g8zaoxx97w",
+  "slug": "g8zaoxx97w"
+ },
+ {
+  "date": "2026/04/09",
+  "author": "Philip Newman",
+  "cn": "标准数独规则适用。此外，白圆中的数字必须都出现在白圆四周的四个格子中，顺序任意。",
+  "link": "https://sudokupad.app/philip-newman/20260409-tetrapod-quads",
+  "slug": "20260409-tetrapod-quads"
+ },
+ {
+  "date": "2026/04/10",
+  "author": "clover！",
+  "cn": "标准数独规则适用。此外，每个白点周围的四个数字按顺时针方向严格增加，起点任意。",
+  "link": "https://sudokupad.app/ritjr373lq",
+  "slug": "ritjr373lq"
+ },
+ {
+  "date": "2026/04/11",
+  "author": "Wild Bill",
+  "cn": "标准数独规则适用。此外，白圆中的数字必须都出现在白圆四周的四个格子中，顺序任意。",
+  "link": "https://sudokupad.app/k0kerdxcuh",
+  "slug": "k0kerdxcuh"
+ },
+ {
+  "date": "2026/04/12",
+  "author": "Philip Newman",
+  "cn": "标准数独规则适用。此外，绿线上相邻两数之差大于等于5。每根紫线上是一组不重复的连续数字，顺序任意。例如，一根四格长的紫线上可以是4352，但不能是5679或2312。",
+  "link": "https://sudokupad.app/philip-newman/20260412-five-deprived",
+  "slug": "20260412-five-deprived"
+ },
+ {
+  "date": "2026/04/13",
+  "author": "clover！",
+  "cn": "标准数独规则适用。此外，每个白点中的数字表示与白点所在的两个格子相邻的所有格子中奇数的数量，包括对角相邻，不包括白点所在的两个格子本身。",
+  "link": "https://sudokupad.app/df6wonu027",
+  "slug": "df6wonu027"
+ },
+ {
+  "date": "2026/04/14",
+  "author": "Wild Bill",
+  "cn": "标准数独规则适用。此外，橙线上相邻两数之差大于等于4。",
+  "link": "https://sudokupad.app/3iofjvaylj",
+  "slug": "3iofjvaylj"
+ },
+ {
+  "date": "2026/04/15",
+  "author": "Philip Newman",
+  "cn": "标准数独规则适用。此外，虚线框中的数字不能重复，且数字之和等于左上角所给数。白点分隔的两个数是连续的（差为1），黑点分割的两个数字是1:2的关系，并非可能的黑白点均有给出。",
+  "link": "https://sudokupad.app/philip-newman/20260415-less-taxing-math",
+  "slug": "20260415-less-taxing-math"
+ },
+ {
+  "date": "2026/04/16",
+  "author": "clover！",
+  "cn": "标准数独规则适用。此外，箭头上的数字必须严格小于对应圈中的数字。如果其他规则允许，箭头上的数字可以重复。",
+  "link": "https://sudokupad.app/p69fzqn8b4",
+  "slug": "p69fzqn8b4"
+ },
+ {
+  "date": "2026/04/17",
+  "author": "Wild Bill",
+  "cn": "标准数独规则适用。此外，每根灰线上的数字必须交替着变大变小，例如可以是2197856。",
+  "link": "https://sudokupad.app/wf9dk2wbdy",
+  "slug": "wf9dk2wbdy"
+ },
+ {
+  "date": "2026/04/18",
+  "author": "Philip Newman",
+  "cn": "标准数独规则适用。此外，每根慢温度计上的数字从泡出发单调不减，可以增加或保持不变。颜色仅用作区分，没有其他含义。",
+  "link": "https://sudokupad.app/philip-newman/20260418-slow-ride-color",
+  "slug": "20260418-slow-ride-color"
+ },
+ {
+  "date": "2026/04/19",
+  "author": "clover！",
+  "cn": "标准数独规则适用。此外，标有❌的格子所填数字表示其四个对角相邻的格子中填入几种不同的数字。",
+  "link": "https://sudokupad.app/ggs5lx81xt",
+  "slug": "ggs5lx81xt"
+ },
+ {
+  "date": "2026/04/20",
+  "author": "Wild Bill",
+  "cn": "标准数独规则适用。此外，每个虚线框中的数字不能重复，黑色菱形分隔的两个虚线框数字之和是1:2的关系，白色菱形分隔的两个虚线框数字之和是连续的（差为1），并非可能的菱形均有给出。",
+  "link": "https://sudokupad.app/fah0d6vyk0",
+  "slug": "fah0d6vyk0"
+ },
+ {
+  "date": "2026/04/21",
+  "author": "Philip Newman",
+  "cn": "标准数独规则适用。此外，每根箭头经过的数字之和等于对应圈中的数字。",
+  "link": "https://sudokupad.app/philip-newman/20260421-arrow-entanglement",
+  "slug": "20260421-arrow-entanglement"
+ },
+ {
+  "date": "2026/04/22",
+  "author": "clover！",
+  "cn": "标准8x8数独规则适用。此外，标有线索S的行列对应方向上前两个数字必须是小数（1234），标有线索O的行列对应方向上前两个数字必须是奇数（1357）。",
+  "link": "https://sudokupad.app/q5pupeu179",
+  "slug": "q5pupeu179"
+ },
+ {
+  "date": "2026/04/23",
+  "author": "Wild Bill",
+  "cn": "积压数独：在每个格子中填数入字1-9中的一个，使得每行每列每宫数字不重复。一个宫是指一组由虚线框出九个格子，位于虚线上的格子同时属于虚线两边的宫。",
+  "link": "https://sudokupad.app/qjtr8epzet",
+  "slug": "qjtr8epzet"
+ },
+ {
+  "date": "2026/04/24",
+  "author": "Philip Newman",
+  "cn": "标准数独规则适用。此外，每对同颜色同形状的克隆区域中，相同位置所填数字相同，没有旋转。",
+  "link": "https://sudokupad.app/philip-newman/20260424-hello-there",
+  "slug": "20260424-hello-there"
+ },
+ {
+  "date": "2026/04/25",
+  "author": "clover！",
+  "cn": "标准8x8数独规则适用。此外，每根线上经过的数字都严格位于两端圈中的数字之间。",
+  "link": "https://sudokupad.app/pm6dveupxz",
+  "slug": "pm6dveupxz"
+ },
+ {
+  "date": "2026/04/26",
+  "author": "Wild Bill",
+  "cn": "标准数独规则适用。此外，每根标出的斜线上数字都不重复。",
+  "link": "https://sudokupad.app/f1hih5ry1y",
+  "slug": "f1hih5ry1y"
+ },
+ {
+  "date": "2026/04/27",
+  "author": "Philip Newman",
+  "cn": "标准数独规则适用。",
+  "link": "https://sudokupad.app/philip-newman/20260427-gently-asymmetric-sudoku",
+  "slug": "20260427-gently-asymmetric-sudoku"
+ },
+ {
+  "date": "2026/04/28",
+  "author": "clover！",
+  "cn": "标准8x8数独规则适用。此外，白圆中的数字必须都出现在白圆四周的四个格子中，顺序任意。",
+  "link": "https://sudokupad.app/cyh3z1nki2",
+  "slug": "cyh3z1nki2"
+ },
+ {
+  "date": "2026/04/29",
+  "author": "Wild Bill",
+  "cn": "在每个格子中填入数字1-9中的一个，使得每行每列和每个黑色粗线围出的区域中数字都是1-9一组不重复，九个涂灰的格子也是一个区域，填数字1-9不重复。此外，白圆中的数字必须都出现在白圆四周的四个格子中，顺序任意。如果一个数字在某个白圆中多次出现，它也要在白圆周围四个格子中多次出现。",
+  "link": "https://sudokupad.app/hx02md9mrz",
+  "slug": "hx02md9mrz"
+ },
+ {
+  "date": "2026/04/30",
+  "author": "Philip Newman",
+  "cn": "标准数独规则适用。此外，每个2x2的区域中至少有一个小数（123）、一个中数（456）和一个大数（789）。例如，R12C12可以是1267，但不能是2378（没有中数）。",
+  "link": "https://sudokupad.app/philip-newman/20260430-ordered-entropy",
+  "slug": "20260430-ordered-entropy"
+ },
+ {
+  "date": "2026/05/01",
+  "author": "clover！",
+  "cn": "标准8x8数独规则适用。此外，每根粉线上是一组不重复的连续数字，顺序任意。例如，一根四格长粉线上可以是4352，但不能是5679或2312。",
+  "link": "https://sudokupad.app/5fefkfdd7i",
+  "slug": "5fefkfdd7i"
+ },
+ {
+  "date": "2026/05/02",
+  "author": "Wild Bill",
+  "cn": "标准数独规则适用。此外，第N宫的数字N已被圈出（貌似没啥用）。如果第N宫内（不能跨宫）有两个上下左右相邻的格子所填数字之差为N，则数字之间会有白点标出，所有可能的白点均已给出。",
+  "link": "https://sudokupad.app/eoyacdt8e4",
+  "slug": "eoyacdt8e4"
+ },
+ {
+  "date": "2026/05/03",
+  "author": "Philip Newman",
+  "cn": "标准数独规则适用。此外，虚线框中的数字不能重复，且数字之和等于左上角所给数。白圆中的数字必须都出现在白圆四周的四个格子中，顺序任意。",
+  "link": "https://sudokupad.app/philip-newman/20260503-the-thing",
+  "slug": "20260503-the-thing"
+ },
+ {
+  "date": "2026/05/04",
+  "author": "clover！",
+  "cn": "标准8x8数独规则适用。此外，字符“X”分隔的两个数字和为10，字符“V”分隔的两个数字和为5，并非可能的XV均有给出。",
+  "link": "https://sudokupad.app/fjlyj3v5ct",
+  "slug": "fjlyj3v5ct"
+ },
+ {
+  "date": "2026/05/05",
+  "author": "Wild Bill",
+  "cn": "标准数独规则适用。此外，每根温度计上的数字从泡出发严格增加。",
+  "link": "https://sudokupad.app/7wkdh22ehs",
+  "slug": "7wkdh22ehs"
+ },
+ {
+  "date": "2026/05/06",
+  "author": "Philip Newman",
+  "cn": "标准数独规则适用。此外，白点分隔的两个数是连续的（差为1），黑点分隔的两个数字是1:2的关系，并非可能的黑白点均有给出。",
+  "link": "https://sudokupad.app/philip-newman/20260506-run",
+  "slug": "20260506-run"
+ },
+ {
+  "date": "2026/05/07",
+  "author": "clover！",
+  "cn": "标准8x8数独规则适用。此外，盘面外线索为三明治，表示对应行或列上夹在18之间的数字之和，不包括18本身。",
+  "link": "https://sudokupad.app/pr995zkyvk",
+  "slug": "pr995zkyvk"
+ },
+ {
+  "date": "2026/05/08",
+  "author": "Wild Bill",
+  "cn": "标准数独规则适用。此外，整个盘面中所有水平竖直相邻的格子中所填数字不能相邻（差位1）。",
+  "link": "https://sudokupad.app/5m4uk4n97g",
+  "slug": "5m4uk4n97g"
+ },
+ {
+  "date": "2026/05/09",
+  "author": "Philip Newman",
+  "cn": "标准数独规则适用。此外，每根箭头经过的数字之和等于对应圈中的数字。",
+  "link": "https://sudokupad.app/philip-newman/20260509-a-different-symmetry",
+  "slug": "20260509-a-different-symmetry"
+ },
+ {
+  "date": "2026/05/10",
+  "author": "clover！",
+  "cn": "标准8x8数独规则适用。此外，虚线框中的数字不能重复，且数字之和等于左上角所给数。",
+  "link": "https://sudokupad.app/gbex2uptmn",
+  "slug": "gbex2uptmn"
+ },
+ {
+  "date": "2026/05/11",
+  "author": "Wild Bill",
+  "cn": "标准数独规则适用。此外，两条对角线上数字不重复。",
+  "link": "https://sudokupad.app/pfvjdbnqml",
+  "slug": "pfvjdbnqml"
+ },
+ {
+  "date": "2026/05/12",
+  "author": "Philip Newman",
+  "cn": "标准数独规则适用。",
+  "link": "https://sudokupad.app/philip-newman/20260512-pitter-patterns",
+  "slug": "20260512-pitter-patterns"
+ },
+ {
+  "date": "2026/05/13",
+  "author": "clover！",
+  "cn": "标准数独规则适用。此外，盘面中所有与数字4水平竖直相邻的格子只能填奇数。",
+  "link": "https://sudokupad.app/d9njksggfx",
+  "slug": "d9njksggfx"
+ },
+ {
+  "date": "2026/05/14",
+  "author": "Wild Bill",
+  "cn": "标准数独规则适用。",
+  "link": "https://sudokupad.app/9ffnusfelr",
+  "slug": "9ffnusfelr"
+ },
+ {
+  "date": "2026/05/15",
+  "author": "Philip Newman",
+  "cn": "标准数独规则适用。此外，每根温度计上的数字从泡出发严格增加。",
+  "link": "https://sudokupad.app/philip-newman/20260515-being-milutin-milankovi",
+  "slug": "20260515-being-milutin-milankovi"
+ },
+ {
+  "date": "2026/05/16",
+  "author": "clover！",
+  "cn": "标准数独规则适用。此外，盘面中所有与数字3水平竖直相邻的格子只能填偶数。",
+  "link": "https://sudokupad.app/pqry7o2lce",
+  "slug": "pqry7o2lce"
+ },
+ {
+  "date": "2026/05/17",
+  "author": "Wild Bill",
+  "cn": "标准数独规则适用。此外，虚线框中的数字不能重复，且数字之和等于左上角所给数。白点分隔的两个数是连续的（差为1），并非可能的白点均有给出。",
+  "link": "https://sudokupad.app/b2uput8sks",
+  "slug": "b2uput8sks"
+ },
+ {
+  "date": "2026/05/18",
+  "author": "Philip Newman",
+  "cn": "标准数独规则适用。此外，X和：盘面外线索等于对应方向上前X的数字之和，其中X是对应方向上第一个数字。",
+  "link": "https://sudokupad.app/philip-newman/20260518-double-digits",
+  "slug": "20260518-double-digits"
+ },
+ {
+  "date": "2026/05/19",
+  "author": "clover！",
+  "cn": "标准8x8数独规则适用。此外，区域和线：对于每根蓝线，其在每个宫中经过的数字之和相等。",
+  "link": "https://sudokupad.app/zl6bvhwfmp",
+  "slug": "zl6bvhwfmp"
+ },
+ {
+  "date": "2026/05/20",
+  "author": "Wild Bill",
+  "cn": "标准数独规则适用。此外，盘面中所有与数字4水平竖直相邻的格子只能填奇数。",
+  "link": "https://sudokupad.app/bxace3r3lz",
+  "slug": "bxace3r3lz"
+ },
+ {
+  "date": "2026/05/21",
+  "author": "Philip Newman",
+  "cn": "标准数独规则适用。此外，两条蓝色的对角线上数字不能重复。绿色的德国耳语线上相邻两数之差大于等于5。",
+  "link": "https://sudokupad.app/philip-newman/20260521-middles-in-the-middle",
+  "slug": "20260521-middles-in-the-middle"
+ },
+ {
+  "date": "2026/05/22",
+  "author": "clover！",
+  "cn": "标准8x8数独规则适用。此外，房间号：盘面外线索等于对应方向上第N格所填数字，其中N为对应方向上第一格所填数字。",
+  "link": "https://sudokupad.app/gscckn93j7",
+  "slug": "gscckn93j7"
+ },
+ {
+  "date": "2026/05/23",
+  "author": "Wild Bill",
+  "cn": "标准数独规则适用。此外，三根线上填的数字组合都相同，但是顺序任意。",
+  "link": "https://sudokupad.app/3681ctla9d",
+  "slug": "3681ctla9d"
+ },
+ {
+  "date": "2026/05/24",
+  "author": "Philip Newman",
+  "cn": "标准数独规则适用。此外，两条蓝色的对角线上数字不能重复。白点分隔的两个数是连续的（差为1），黑点分隔的两个数字是1:2的关系，并非可能的黑白点均有给出。",
+  "link": "https://sudokupad.app/philip-newman/2026-05-24-tatooine-timepiece-v2",
+  "slug": "2026-05-24-tatooine-timepiece-v2"
+ },
+ {
+  "date": "2026/05/25",
+  "author": "clover！",
+  "cn": "标准8x8数独规则适用。此外，盘面外数字为摩天楼线索，把盘面内数字想象成对应高度的楼，摩天楼线索表示对应方向上能看到几栋楼，高楼会挡住矮楼。",
+  "link": "https://sudokupad.app/5m7tytp2tz",
+  "slug": "5m7tytp2tz"
+ },
+ {
+  "date": "2026/05/26",
+  "author": "Wild Bill",
+  "cn": "标准数独规则适用。此外，每个两格大的药丸中必须包含一个小数（12345）和一个大数（56789）",
+  "link": "https://sudokupad.app/79n411zrv5",
+  "slug": "79n411zrv5"
+ },
+ {
+  "date": "2026/05/27",
+  "author": "Philip Newman",
+  "cn": "标准数独规则适用。此外，两条蓝色的对角线上数字不能重复。虚线框中的数字不能重复，且数字之和等于左上角所给数。",
+  "link": "https://sudokupad.app/philip-newman/20260527-standard-and-practical",
+  "slug": "20260527-standard-and-practical"
+ },
+ {
+  "date": "2026/05/28",
+  "author": "clover！",
+  "cn": "标准8x8数独规则适用。此外，盘面外数字为X和线索，表示对应方向上前X个数字之和，其中X是对应方向上第一个数字。",
+  "link": "https://sudokupad.app/xqf6ve96dl",
+  "slug": "xqf6ve96dl"
+ },
+ {
+  "date": "2026/05/29",
+  "author": "Wild Bill",
+  "cn": "标准数独规则适用。此外，盘面外数字为三明治线索，表示对应方向上夹在数字19之间的全部数字之和，不包括19本身。",
+  "link": "https://sudokupad.app/eovkwse3wi",
+  "slug": "eovkwse3wi"
+ },
+ {
+  "date": "2026/05/30",
+  "author": "Philip Newman",
+  "cn": "标准数独规则适用。此外，两条蓝色的对角线上数字不能重复。每根灰色的线上数字构成等差数列。不同灰度仅作区分作用。",
+  "link": "https://sudokupad.app/philip-newman/20260530-that-feeling-won",
+  "slug": "20260530-that-feeling-won"
+ },
+ {
+  "date": "2026/05/31",
+  "author": "clover！",
+  "cn": "标准数独规则适用。此外，白点分隔的两个数是连续的（差为1），并非可能的白点均有给出。",
+  "link": "https://sudokupad.app/nipb00tmn1",
+  "slug": "nipb00tmn1"
+ },
+ {
+  "date": "2026/06/01",
+  "author": "Wild Bill",
+  "cn": "标准数独规则适用。此外，每条灰色回文线上的数字从两个方向读来是一样的。",
+  "link": "https://sudokupad.app/5zzqrmjaep",
+  "slug": "5zzqrmjaep"
+ },
+ {
+  "date": "2026/06/02",
+  "author": "Philip Newman",
+  "cn": "标准数独规则适用。",
+  "link": "https://sudokupad.app/philip-newman/20260602-find-the-beauty",
+  "slug": "20260602-find-the-beauty"
+ },
+ {
+  "date": "2026/06/03",
+  "author": "clover！",
+  "cn": "标准数独规则适用。此外，盘面外线索表示对应方向上出现的第一个奇数（如果盘面外线索是奇数）或偶数（如果盘面外线索是偶数）。",
+  "link": "https://sudokupad.app/spedtu30kn",
+  "slug": "spedtu30kn"
+ },
+ {
+  "date": "2026/06/04",
+  "author": "Wild Bill",
+  "cn": "标准数独规则适用。此外，四根由灰色格子组成的斜线上分别是一组1-7不重复。9x9外的格子只对各自的斜线产生影响。",
+  "link": "https://sudokupad.app/vibwrqg6b9",
+  "slug": "vibwrqg6b9"
+ },
+ {
+  "date": "2026/06/05",
+  "author": "Philip Newman",
+  "cn": "标准数独规则适用。此外，白点分隔的两个数是连续的（差为1），黑点分隔的两个数字是1:2的关系，并非可能的黑白点均有给出。",
+  "link": "https://sudokupad.app/philip-newman/20260605-all-outta-titles",
+  "slug": "20260605-all-outta-titles"
+ },
+ {
+  "date": "2026/06/06",
+  "author": "clover！",
+  "cn": "在每个格子中填入数字1-8中的一个，使得每行每列和每个由黑色粗线围成的宫中数字不重复。",
+  "link": "https://sudokupad.app/8mltgzfmnh",
+  "slug": "8mltgzfmnh"
+ },
+ {
+  "date": "2026/06/07",
+  "author": "Wild Bill",
+  "cn": "标准数独规则适用。此外，某些格子左上角的数字线索表示这个格子所填数字在其所在框内是第几小的。例如，一个填有14789的框，那么4的左上角可能会有线索2，7的左上角可能会有线索3。",
+  "link": "https://sudokupad.app/u41o81uqqv",
+  "slug": "u41o81uqqv"
+ },
+ {
+  "date": "2026/06/08",
+  "author": "Philip Newman",
+  "cn": "标准数独规则适用。此外，四个3x3的虚线框中数字不重复。每根蓝线被宫边界线划分为若干小段，每段上的数字之和相等。这里宫边界线不包括虚线框边界。",
+  "link": "https://sudokupad.app/philip-newman/20260608-leakin-in-the-rain",
+  "slug": "20260608-leakin-in-the-rain"
+ },
+ {
+  "date": "2026/06/09",
+  "author": "clover！",
+  "cn": "标准数独规则适用。",
+  "link": "https://sudokupad.app/nl4bk7cbve",
+  "slug": "nl4bk7cbve"
+ },
+ {
+  "date": "2026/06/10",
+  "author": "Wild Bill",
+  "cn": "标准数独规则适用。此外，圈中的数字不出现在经过圈的灰色斜线上。",
+  "link": "https://sudokupad.app/gqqiqvas0u",
+  "slug": "gqqiqvas0u"
+ },
+ {
+  "date": "2026/06/11",
+  "author": "Philip Newman",
+  "cn": "标准数独规则适用。此外，每根箭头经过的数字之和等于对应圈中的数字。",
+  "link": "https://sudokupad.app/philip-newman/20260611-partly-summy",
+  "slug": "20260611-partly-summy"
+ },
+ {
+  "date": "2026/06/12",
+  "author": "clover！",
+  "cn": "标准数独规则适用。此外，灰线上的数字等于灰线两端格子所填数字的平均数。例如R1C1和R3C1的平均数为6。",
+  "link": "https://sudokupad.app/9mlab5fwee",
+  "slug": "9mlab5fwee"
+ },
+ {
+  "date": "2026/06/13",
+  "author": "Wild Bill",
+  "cn": "标准数独规则适用。此外，国际象棋中马的一步对应的两个格子所填数字不能相同。",
+  "link": "https://sudokupad.app/8zxmtaf7na",
+  "slug": "8zxmtaf7na"
+ },
+ {
+  "date": "2026/06/14",
+  "author": "Philip Newman",
+  "cn": "标准数独规则适用。此外，白点分隔的两个数是连续的（差为1），黑点分隔的两个数字是1:2的关系，并非可能的黑白点均有给出。",
+  "link": "https://sudokupad.app/philip-newman/20260614-world-krop-2026",
+  "slug": "20260614-world-krop-2026"
+ },
+ {
+  "date": "2026/06/15",
+  "author": "clover！",
+  "cn": "标准数独规则适用。此外，每个虚线框中的数字不能重复，数字之和等于框左上角所给数。",
+  "link": "https://sudokupad.app/9vp7vtu8nq",
+  "slug": "9vp7vtu8nq"
+ },
+ {
+  "date": "2026/06/16",
+  "author": "Wild Bill",
+  "cn": "标准数独规则适用。",
+  "link": "https://sudokupad.app/6vx0ebpont",
+  "slug": "6vx0ebpont"
+ },
+ {
+  "date": "2026/06/17",
+  "author": "Philip Newman",
+  "cn": "标准数独规则适用。此外，每根线都连接着两个圈，这两个圈中的数字分别是一奇一偶，其中的偶数表示线上经过几个偶数，其中的奇数表示线上经过几个奇数（均不包括圈中的数字本身）。",
+  "link": "https://sudokupad.app/philip-newman/20260617-abridged",
+  "slug": "20260617-abridged"
+ },
+ {
+  "date": "2026/06/18",
+  "author": "clover！",
+  "cn": "标准数独规则适用。此外，每根线经过的数字严格位于线两段圈中的数字之间。例如，若一根线两段圈中的数字是4和8，那么线上只能经过567。",
+  "link": "https://sudokupad.app/mbn0bq0j8k",
+  "slug": "mbn0bq0j8k"
+ },
+ {
+  "date": "2026/06/19",
+  "author": "Wild Bill",
+  "cn": "标准数独规则适用。此外，箭头上的数字表示对应方向上能看到几个质数（2357），不包括箭头本身。",
+  "link": "https://sudokupad.app/drne1luqxt",
+  "slug": "drne1luqxt"
+ },
+ {
+  "date": "2026/06/20",
+  "author": "Philip Newman",
+  "cn": "标准8x8数独规则适用。此外，盘面外线索表示了对应方向上前两个数字满足的性质，其中O为奇数1357，E为偶数2468，B为大数5678，S为小数1234。",
+  "link": "https://sudokupad.app/philip-newman/20260620-rainbowy-fun",
+  "slug": "20260620-rainbowy-fun"
+ },
+ {
+  "date": "2026/06/21",
+  "author": "clover！",
+  "cn": "标准数独规则适用。此外，盘面外线索等于对应方向上前三个数字之和。",
+  "link": "https://sudokupad.app/em8m8d4qdn",
+  "slug": "em8m8d4qdn"
+ },
+ {
+  "date": "2026/06/22",
+  "author": "Wild Bill",
+  "cn": "标准数独规则适用。此外，每个有一根水平竖直连续递减到1的路径的格子均已涂灰，1本身不涂灰。（比如一个填着6的格子能找到一条水平竖直联通的路填着54321，那么这个6会被涂灰。）",
+  "link": "https://sudokupad.app/ohss27w5t4",
+  "slug": "ohss27w5t4"
+ },
+ {
+  "date": "2026/06/23",
+  "author": "Philip Newman",
+  "cn": "标准数独规则适用。此外，灰色方形中填偶数，灰色圆形中填奇数。",
+  "link": "https://sudokupad.app/philip-newman/20260623-the-parity-stripe-v2",
+  "slug": "20260623-the-parity-stripe-v2"
+ },
+ {
+  "date": "2026/06/24",
+  "author": "clover！",
+  "cn": "标准数独规则适用。此外，对于每个标有10+的格点，其周围两组对角数字之和都为10。对于每个标有E的格点，其周围四个数字都是偶数。",
+  "link": "https://sudokupad.app/8bbosbxkxx",
+  "slug": "8bbosbxkxx"
+ },
+ {
+  "date": "2026/06/25",
+  "author": "Wild Bill",
+  "cn": "标准数独规则适用。此外，每根箭头经过的数字之和等于对应圈中的数字。每根箭头线上一定有重复数字。",
+  "link": "https://sudokupad.app/xjeismedv0",
+  "slug": "xjeismedv0"
+ },
+ {
+  "date": "2026/06/26",
+  "author": "Philip Newman",
+  "cn": "标准数独规则适用。",
+  "link": "https://sudokupad.app/philip-newman/20260626-stranded",
+  "slug": "20260626-stranded"
+ },
+ {
+  "date": "2026/06/27",
+  "author": "clover！",
+  "cn": "标准数独规则适用。此外，对于每个水平连接两个格子的菱形，这两个格子所填数字之差为这行左边第一个数。对于每个竖直连接两个格子的菱形，这两个格子所填数字之差为这列上面第一个数。",
+  "link": "https://sudokupad.app/wfv2efie33",
+  "slug": "wfv2efie33"
+ },
+ {
+  "date": "2026/06/28",
+  "author": "Wild Bill",
+  "cn": "标准数独规则适用。此外，盘面外线索表示该方向上看到的第一个奇数或偶数（例如，第一列上方的线索1表示该列从上往下看看到的第一个奇数是1）。",
+  "link": "https://sudokupad.app/gkfo6v9o7j",
+  "slug": "gkfo6v9o7j"
+ },
+ {
+  "date": "2026/06/29",
+  "author": "Philip Newman",
+  "cn": "标准数独规则适用。此外，每个白圆中的数字都必须出现在其周围的四个格子中。如果一个白圆中有重复数字，这个数字也要重复出现。",
+  "link": "https://sudokupad.app/philip-newman/20260629-for-two-givens-more",
+  "slug": "20260629-for-two-givens-more"
+ },
+ {
+  "date": "2026/06/30",
+  "author": "clover！",
+  "cn": "标准数独规则适用。此外，盘面中的数字线索表示相邻两个格子中填数较大的那个（例如，R8C3和R8C4中必须一个是4，一个比4小）。",
+  "link": "https://sudokupad.app/hbbeg7oc7p",
+  "slug": "hbbeg7oc7p"
+ },
+ {
+  "date": "2026/07/01",
+  "author": "Wild Bill",
+  "cn": "标准数独规则适用。此外，每根灰线上的数字按顺序构成等差数列。",
+  "link": "https://sudokupad.app/n7jn4yihyc",
+  "slug": "n7jn4yihyc"
+ },
+ {
+  "date": "2026/07/02",
+  "author": "Philip Newman",
+  "cn": "标准数独规则适用。此外，盘面外是三明治线索，表示对应方向上数字19之间的全部数字之和，不包括19本身。",
+  "link": "https://sudokupad.app/philip-newman/20260702-peanut-butter-jelly-time",
+  "slug": "20260702-peanut-butter-jelly-time"
+ },
+ {
+  "date": "2026/07/03",
+  "author": "clover！",
+  "cn": "标准数独规则适用。此外，盘面外线索表示对应方向上前三个数字中最大和最小的数字之和（例如，第三行右边的线索6表示第三行最右边的三个数字中最大的那个和最小的那个数字的和）。",
+  "link": "https://sudokupad.app/n9dvz98h82",
+  "slug": "n9dvz98h82"
+ },
+ {
+  "date": "2026/07/04",
+  "author": "Wild Bill",
+  "cn": "标准数独规则适用。此外，每根绿色的德国耳语线上相邻数字之差大于等于5。",
+  "link": "https://sudokupad.app/cz6admx0tm",
+  "slug": "cz6admx0tm"
+ },
+ {
+  "date": "2026/07/05",
+  "author": "Philip Newman",
+  "cn": "标准数独规则适用。此外，每根慢热温度计上的数字从泡出发单调不减。",
+  "link": "https://sudokupad.app/philip-newman/20260705-thermodynamic-disequilibrium",
+  "slug": "20260705-thermodynamic-disequilibrium"
+ },
+ {
+  "date": "2026/07/06",
+  "author": "clover！",
+  "cn": "标准数独规则适用。此外，盘面外数字为X和线索，表示对应方向上前X个数字之和，其中X为对应方向上的第一个数字。",
+  "link": "https://sudokupad.app/ieybms38jr",
+  "slug": "ieybms38jr"
+ },
+ {
+  "date": "2026/07/07",
+  "author": "Wild Bill",
+  "cn": "标准数独规则适用。此外，每根线都是拉链线，线两端的数字之和等于线中间的数字。",
+  "link": "https://sudokupad.app/whomsaozrt",
+  "slug": "whomsaozrt"
+ },
+ {
+  "date": "2026/07/08",
+  "author": "Philip Newman",
+  "cn": "标准数独规则适用。此外，每个虚线框中的数字不能重复，数字之和等于框左上角给出的数。",
+  "link": "https://sudokupad.app/philip-newman/20260708-sleepy-time-time",
+  "slug": "20260708-sleepy-time-time"
+ },
+ {
+  "date": "2026/07/09",
+  "author": "clover！",
+  "cn": "标准数独规则适用。此外，每根温度计上的数字从泡出发严格增加。",
+  "link": "https://sudokupad.app/nig5yyw5fi",
+  "slug": "nig5yyw5fi"
+ },
+ {
+  "date": "2026/07/10",
+  "author": "Wild Bill",
+  "cn": "标准数独规则适用。此外，每个圈均已向四方向延伸至最远的线经过数字之和小于等于圈中数字的格子（例如R6C3+R7C3必须小于等于R5C3，而 R6C3+R7C3+R8C3必须大于R5C3）。",
+  "link": "https://sudokupad.app/8a30qadavj",
+  "slug": "8a30qadavj"
+ },
+ {
+  "date": "2026/07/11",
+  "author": "Philip Newman",
+  "cn": "标准数独规则适用。此外，每根温度计上的数字从泡出发严格增加。",
+  "link": "https://sudokupad.app/philip-newman/20260711-these-go-to-11",
+  "slug": "20260711-these-go-to-11"
+ },
+ {
+  "date": "2026/07/12",
+  "author": "clover！",
+  "cn": "标准数独规则适用。此外，两个涂色的区域中，相同位置所填数字相同。",
+  "link": "https://sudokupad.app/p4bwcs8qnc",
+  "slug": "p4bwcs8qnc"
+ },
+ {
+  "date": "2026/07/13",
+  "author": "Wild Bill",
+  "cn": "标准数独规则适用。此外，国际象棋中王的一步对应的两个格子所填数字不能相同。",
+  "link": "https://sudokupad.app/jbvwii3eu3",
+  "slug": "jbvwii3eu3"
+ },
+ {
+  "date": "2026/07/14",
+  "author": "Philip Newman",
+  "cn": "标准数独规则适用。此外，字符“X”分隔的两个数字和为10，字符“V”分隔的两个数字和为5，并非可能的XV均有给出。",
+  "link": "https://sudokupad.app/philip-newman/20260714-nvmeri-non-verba",
+  "slug": "20260714-nvmeri-non-verba"
+ },
+ {
+  "date": "2026/07/15",
+  "author": "clover！",
+  "cn": "标准数独规则适用。此外，每根灰线上数字交替变大变小。例如：2937186就是一根合法的灰线。",
+  "link": "https://sudokupad.app/wd2c2wzy2b",
+  "slug": "wd2c2wzy2b"
+ },
+ {
+  "date": "2026/07/16",
+  "author": "Wild Bill",
+  "cn": "标准数独规则适用。",
+  "link": "https://sudokupad.app/ccozidx0kk",
+  "slug": "ccozidx0kk"
+ },
+ {
+  "date": "2026/07/17",
+  "author": "Philip Newman",
+  "cn": "标准数独规则适用。",
+  "link": "https://sudokupad.app/philip-newman/20260717-better-late",
+  "slug": "20260717-better-late"
+ },
+ {
+  "date": "2026/07/18",
+  "author": "clover！",
+  "cn": "标准数独规则适用。此外，每根虚线框中数字不重复，且框中奇数数字之和等于偶数数字之和。",
+  "link": "https://sudokupad.app/i1o7c2miow",
+  "slug": "i1o7c2miow"
+ },
+ {
+  "date": "2026/07/19",
+  "author": "Wild Bill",
+  "cn": "标准数独规则适用。此外，如果一根折线上填数字N，那么折线两端方向上N格远的数字是一样的。例如，因为R1C4是数字2，所以R1C2和R3C4所填数字相同。",
+  "link": "https://sudokupad.app/pn5fkyljoo",
+  "slug": "pn5fkyljoo"
+ },
+ {
+  "date": "2026/07/20",
+  "author": "Philip Newman",
+  "cn": "标准数独规则适用。此外，白点分隔的两个数字是连续的（差为1），黑点分隔的两个数字是1:2的关系，并非可能的黑白点均有给出。",
+  "link": "https://sudokupad.app/philip-newman/20260720-boomerang",
+  "slug": "20260720-boomerang"
+ },
+ {
+  "date": "2026/07/21",
+  "author": "clover！",
+  "cn": "标准数独规则适用。此外，每根灰线上要么都是奇数，要么都是偶数。",
+  "link": "https://sudokupad.app/1s2dbfvx0z",
+  "slug": "1s2dbfvx0z"
+ }
+]

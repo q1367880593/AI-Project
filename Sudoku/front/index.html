@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>每日数独存档</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="topline">
+    <div>
+      <h1>每日数独存档</h1>
+      <div class="sub">GMPuzzles · GAS 每日系列 · <span id="meta"></span></div>
+    </div>
+    <button id="refresh" title="抓取最新数据">刷新</button>
+  </div>
+  <div class="toolbar">
+    <input type="search" id="q" placeholder="搜索日期 / 作者 / 标题 / 主题 / 规则…">
+    <div class="seg" id="langSeg">
+      <button data-lang="cn" class="active">中文</button>
+      <button data-lang="en">原文</button>
+    </div>
+  </div>
+  <div class="toolbar chips-row">
+    <span id="authorChips"></span>
+    <span class="vdiv"></span>
+    <span id="statusChips"></span>
+  </div>
+</header>
+<main id="grid"></main>
+<div id="solveDialog" class="dialog-wrap">
+  <div class="dialog">
+    <h3>标记完成</h3>
+    <p class="d-title" id="solveTitle"></p>
+    <div class="time-inputs">
+      <label>分 <input type="number" id="solveMin" min="0" max="999" value="0"></label>
+      <label>秒 <input type="number" id="solveSec" min="0" max="59" value="0"></label>
+    </div>
+    <div class="dialog-actions">
+      <button id="solveCancel" class="ghost">取消</button>
+      <button id="solveOk">标记已解</button>
+    </div>
+  </div>
+</div>
+<div id="lightbox"><img id="lightbox-img" src="" alt="盘面大图"></div>
+<div id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>

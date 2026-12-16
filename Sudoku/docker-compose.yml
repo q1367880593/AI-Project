@@ -1,0 +1,13 @@
+services:
+  sudoku:
+    build: .
+    image: sudoku-archive:latest
+    container_name: sudoku
+    ports:
+      - "38789:8000"
+    environment:
+      - TZ=Asia/Shanghai
+    volumes:
+      # 整个项目目录挂载到容器 /app：代码、数据、截图、config.json 均来自 NAS 本目录
+      - ./:/app
+    restart: unless-stopped

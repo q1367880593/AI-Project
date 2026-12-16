@@ -1,0 +1,15 @@
+# 依赖目录（本地安装，无需提交）
+.venv/
+
+# Python 缓存
+__pycache__/
+*.pyc
+
+# 系统文件
+.DS_Store
+
+# 本地配置（可能含代理地址/凭据）
+config.json
+
+/source/images
+/json
