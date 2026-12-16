@@ -188,3 +188,6 @@ document.getElementById('lightbox').addEventListener('click', () => {
   document.getElementById('lightbox').style.display = 'none';
 });
 refreshBtn.addEventListener('click', refresh);
+
+// 页面加载时拉取数据
+loadData().catch(e => toast('加载失败：' + e.message));
