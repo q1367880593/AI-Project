@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>爱聊沟通复盘：证据消息 ID 写错导致 503 的排查与修复报告</title>
+<style>
+  :root {
+    --ink: #1f2933; --muted: #5b6770; --line: #d9dee3; --bg: #f6f8fa; --accent: #0b5cad;
+    --ok: #137a3c; --bad: #b42318;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 15px/1.8 -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+  }
+  main { max-width: 920px; margin: 0 auto; padding: 32px 28px 56px; background: #fff; }
+  h1 { font-size: 24px; line-height: 1.4; margin: 0 0 8px; }
+  h2 { font-size: 18px; line-height: 1.4; margin: 36px 0 12px; padding-left: 10px; border-left: 4px solid var(--accent); }
+  h3 { font-size: 15px; margin: 22px 0 6px; }
+  p { margin: 0 0 10px; }
+  .meta { color: var(--muted); font-size: 13px; margin-bottom: 20px; }
+  code {
+    font: 13px/1.5 "SF Mono", Menlo, Consolas, monospace;
+    background: #f0f3f6; padding: 1px 5px; border-radius: 4px; word-break: break-all;
+  }
+  ol, ul { margin: 0 0 10px; padding-left: 24px; }
+  li { margin-bottom: 6px; }
+  li > ul { margin-top: 6px; margin-bottom: 0; }
+  .lead { background: #f0f6fd; border: 1px solid #cfe0f5; border-radius: 8px; padding: 14px 18px 10px; }
+  .lead ol { margin-bottom: 4px; }
+  .kpis { display: flex; gap: 12px; flex-wrap: wrap; margin: 16px 0 6px; }
+  .kpi { flex: 1 1 200px; border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; }
+  .kpi .n { font-size: 22px; font-weight: 600; line-height: 1.3; }
+  .kpi .d { color: var(--muted); font-size: 13px; }
+  table { width: 100%; border-collapse: collapse; margin: 10px 0 6px; font-size: 14px; }
+  th, td { border: 1px solid var(--line); padding: 7px 10px; text-align: left; vertical-align: top; }
+  th { background: #f0f3f6; font-weight: 600; white-space: nowrap; }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  tr.group td { background: #fafbfc; font-weight: 600; }
+  .good { color: var(--ok); font-weight: 600; }
+  .poor { color: var(--bad); font-weight: 600; }
+  .note { color: var(--muted); font-size: 13px; }
+  .flow { display: flex; align-items: stretch; flex-wrap: wrap; margin: 4px 0 14px; }
+  .flow .box {
+    border: 1px solid var(--line); border-radius: 6px; padding: 8px 12px; background: #fff;
+    font-size: 14px; display: flex; align-items: center; text-align: center;
+  }
+  .flow .box.new { border-color: var(--accent); background: #f0f6fd; font-weight: 600; }
+  .flow .box.end-ok { border-color: #b5dcc3; background: #f1faf4; }
+  .flow .box.end-bad { border-color: #e3b4ae; background: #fdf3f2; }
+  .flow .arrow { display: flex; align-items: center; padding: 0 8px; color: var(--muted); }
+  @media print {
+    body { background: #fff; }
+    main { max-width: none; padding: 0; }
+    h2, h3 { break-after: avoid; }
+    table, .flow, .kpi, .lead { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>爱聊沟通复盘：证据消息 ID 写错导致 503 的排查与修复报告</h1>
+  <p class="meta">
+    日期：2026-12-17　｜　涉及接口：<code>POST /v1/reviews</code>（模型复盘）　｜　模型：<code>deepseek-v4-1-flash-261017</code>（火山方舟）<br>
+    状态：改动已完成并通过本地验证，尚未上线
+  </p>
+
+  <h2>一、结论</h2>
+  <div class="lead">
+    <ol>
+      <li><strong>失败的原因是模型抄写证据消息 ID 时写错，不是程序算错。</strong>同一段对话里的消息 ID 格式相近，同一位发送者的多条消息往往只差 2 到 5 个字符，个别对话里模型会写错一个字符或一段。</li>
+      <li><strong>“首轮失败 9/2100”是全部对话的平均值，失败集中在少数对话上。</strong>在这几条对话上，单次写错的概率是 17%–48%，第二次很容易再错。两次都错的概率是百分之几，而不是 (9/2100)² 对应的十万分之二。</li>
+      <li><strong>原来的第二次生成是“原样再问一遍”，不算一次独立的重来。</strong>一是没有告诉模型哪里写错了；二是模型服务有前缀缓存，第二次请求基本复用了第一次的计算结果。</li>
+      <li><strong>已修复并验证。</strong>第二次生成时把“哪个 ID 写错、应该改成什么”明确告诉模型，并让它避开缓存重新计算。在两条最难通过的对话上共重试 466 次，全部通过。</li>
+      <li><strong>两次仍然失败的，按现行策略不返回报告（503）。</strong></li>
+    </ol>
+  </div>
+  <div class="kpis">
+    <div class="kpi"><div class="n good">466 / 466</div><div class="d">修复后重试通过次数（两条问题对话）</div></div>
+    <div class="kpi"><div class="n">11% → 0</div><div class="d">最难通过的对话两轮都失败的比例（1740 次请求）</div></div>
+    <div class="kpi"><div class="n">3–4 秒</div><div class="d">第二次生成耗时中位数，没有变长</div></div>
+  </div>
+
+  <h2>二、背景</h2>
+  <ul>
+    <li><strong>现象。</strong>复盘接口要求报告里的每条证据都能对回到对话中的某条消息，靠消息 ID 关联。模型把证据消息 ID 写错时，服务会重新生成一次；两次都不通过就不返回报告，响应 503（<code>REVIEW_MODEL_UNAVAILABLE</code>）。</li>
+    <li><strong>规模。</strong>12-15 那批约 2100 条对话，首次写错 9 条（0.43%），其中 8 条第二次改对、1 条仍错。改为返回 503 之后，12-17 凌晨那批有 9 条返回 503。</li>
+    <li><strong>疑问。</strong>按统计，首次失败率是 9/2100，第二次再失败应该是 (9/2100)²，几乎不会发生；但有的对话反复失败，明显不正常，需要找到之前没发现的问题。</li>
+  </ul>
+
+  <h2>三、排查发现</h2>
+  <p>排查用了两类数据：一是线上观测平台（Langfuse）导出的 12-15 那批全部调用记录；二是把问题对话拿到本地，用线上相同的提示词和模型反复重放。</p>
+
+  <h3>发现 1：写错率因对话而异，平均值掩盖了少数对话</h3>
+  <table>
+    <tr><th>范围</th><th>单次写错率</th><th>说明</th></tr>
+    <tr><td>12-15 那批全部对话（约 2100 条）</td><td class="num">0.43%</td><td>按对话算；按证据引用算共 21479 处，写错 9 处（0.04%）</td></tr>
+    <tr><td>问题对话 A（<code>1191795496_148403</code>，8 条消息）</td><td class="num poor">41%–48%</td><td>本地重放 3 组，共 560 次请求</td></tr>
+    <tr><td>问题对话 B（<code>1188827197_8372637</code>，8 条消息）</td><td class="num poor">17%–19%</td><td>本地重放 3 组，共 2340 次请求</td></tr>
+  </table>
+  <p>单次写错率指一次模型生成里至少写错一个证据 ID 的比例。对话 A 是 12-15 那批里唯一两次都没通过的；对话 B 是 12-17 凌晨那批 9 条 503 中的一条。它们的消息都不多（各 8 条），写错率却比整体高出约 40 到 110 倍。</p>
+
+  <h3>发现 2：共性是“ID 长得像”，长对话更容易中招</h3>
+  <ul>
+    <li><strong>ID 本身相似。</strong>消息 ID 形如 <code>XXXX-XXXX-XXXX-XXXX</code>。同一段对话的前缀相同，同一位发送者的消息末段相同，同一发送者的多条消息往往只差中间 2 到 5 个字符。模型要把它从输入里抄进报告，容易抄串。</li>
+    <li><strong>对话 B 的错法。</strong>经纪人后三条消息的 ID 都以 <code>-3V3U</code> 结尾，模型写成了 <code>-V3VU</code>（两个字符顺序颠倒）或 <code>-3VU</code>（漏一个字符）。</li>
+    <li><strong>对话 A 的错法。</strong>客户第一条消息的 ID 是 <code>D2F7-2B6T-V4Q6-0PPT</code>，模型多次把其中的 <code>6</code> 写成 <code>7</code> 或 <code>4</code>。这条对话里经纪人的第一句答非所问，模型每次都会把“先回答客户的问题”列为改进点，并首先引用这条消息，所以每次都会碰到这个容易写错的位置。</li>
+    <li><strong>长对话更容易错，但不是唯一条件。</strong>31–60 条消息的对话首次写错率 3.1%，约是短对话的 10 倍，错法是在一长串证据里把相邻两条消息的某一段写串。短对话同样会中招：12-17 凌晨那批 9 条 503 里，有 3 条只有 6–8 条消息。</li>
+  </ul>
+
+  <h3>发现 3：原来的第二次生成不是独立重来</h3>
+  <ul>
+    <li><strong>没有告诉模型错在哪里。</strong>第二次的提示词和输入与第一次逐字相同，等于把同样的题再问一遍。接口文档写的是“带着问题反馈重新生成”，但反馈实际只记在了观测日志里，没有进入提示词。</li>
+    <li><strong>第二次复用了第一次的计算。</strong>模型服务（火山方舟）有前缀缓存：输入开头相同的部分，会复用上一次的计算结果。实测第二次请求约 8400 个 token 命中缓存，几乎全部（token 是模型计量文本长度的单位）。第一次分不清的地方，第二次照样分不清：对话 B 第一次写错后，第二次只有 35% 改对了。</li>
+    <li><strong>缓存无法用参数关掉。</strong>查了方舟文档，对话接口没有关闭前缀缓存的请求参数，只能通过改变输入的开头来避开。</li>
+  </ul>
+
+  <h2>四、修复方案</h2>
+  <p class="note">正常路径（约 99.6% 的请求）</p>
+  <div class="flow">
+    <span class="box">首次生成</span><span class="arrow">→</span>
+    <span class="box">证据 ID 校验</span><span class="arrow">→</span>
+    <span class="box end-ok">通过，返回报告</span>
+  </div>
+  <p class="note">首次写错时（约 0.4% 的请求），蓝框是本次改动</p>
+  <div class="flow">
+    <span class="box">校验不通过</span><span class="arrow">→</span>
+    <span class="box new">第二次生成<br>带改错说明，避开缓存</span><span class="arrow">→</span>
+    <span class="box">再校验</span><span class="arrow">→</span>
+    <span class="box end-ok">通过，返回报告</span>
+    <span class="arrow">或</span>
+    <span class="box end-bad">仍不通过，返回 503</span>
+  </div>
+  <ol>
+    <li><strong>第二次生成带“改错说明”。</strong>
+      <ul>
+        <li>列出对话中全部合法的消息 ID，供模型照抄。</li>
+        <li>写错的 ID 如果能唯一对回某条真实消息，直接写明“把 X 改为 Y”；对不回的，要求换成能支撑分析的消息，或者把这一条分析整条删掉，不保留没有证据的分析。</li>
+        <li>附上上一轮的报告，要求只改出错的地方，其余逐字保留。第二次不必从头重写，避免在别处再抄错。</li>
+      </ul>
+    </li>
+    <li><strong>第二次生成避开前缀缓存。</strong>在系统提示词最前面加一句“这是重新生成”的说明。输入的开头变了，缓存不再复用，第二次是真正重新计算。实测第二次命中缓存从约 8400 个 token 降到约 4350 个，只剩所有请求共用的系统提示词部分；耗时没有变长。</li>
+    <li><strong>两次仍然失败不返回报告（503）。</strong>与现行策略一致，不返回证据不可信的报告。</li>
+  </ol>
+  <p class="note">影响范围：首次生成的提示词和输入逐字不变，正常请求不受影响；改动只作用于写错后的那一次重试，约占请求的 0.4%。</p>
+
+  <h2>五、验证结果</h2>
+  <p>验证方法：用线上相同的提示词和模型，把两条问题对话在本地反复重放。每次重放换一组对话标识，让模型服务不命中这条对话的缓存，模拟线上“每条对话只跑一次”的情况。三个版本各跑一组，对比同一指标。</p>
+  <table>
+    <tr><th>指标</th><th>旧逻辑</th><th>加改错说明</th><th>加改错说明 + 避开缓存</th></tr>
+    <tr class="group"><td colspan="4">对话 B（<code>1188827197_8372637</code>）</td></tr>
+    <tr><td>请求数</td><td class="num">300</td><td class="num">300</td><td class="num">1740</td></tr>
+    <tr><td>首次写错</td><td class="num">17.0%</td><td class="num">17.7%</td><td class="num">18.7%</td></tr>
+    <tr><td>首次写错后，第二次通过</td><td class="num poor">18/51（35%）</td><td class="num">52/53（98%）</td><td class="num good">326/326（100%）</td></tr>
+    <tr><td>两轮都失败（返回 503）</td><td class="num poor">11.0%</td><td class="num">0.3%</td><td class="num good">0</td></tr>
+    <tr class="group"><td colspan="4">对话 A（<code>1191795496_148403</code>）</td></tr>
+    <tr><td>请求数</td><td class="num">60</td><td class="num">200</td><td class="num">300</td></tr>
+    <tr><td>首次写错</td><td class="num">48%</td><td class="num">41%</td><td class="num">47%</td></tr>
+    <tr><td>首次写错后，第二次通过</td><td class="num">27/29（93%）</td><td class="num">81/81（100%）</td><td class="num good">140/140（100%）</td></tr>
+    <tr><td>两轮都失败（返回 503）</td><td class="num poor">3.3%</td><td class="num good">0</td><td class="num good">0</td></tr>
+  </table>
+  <ul>
+    <li>三个版本的首次写错率基本一致（对话 B 约 17%–19%，对话 A 约 41%–48%），说明首次生成没有受到影响，三组数据的运行条件也相近。第二次通过率的提升来自改动本身。</li>
+    <li>对话 B 是最难通过的一条：旧逻辑下每 9 次请求约有 1 次返回 503，修复后 1740 次请求没有一次。</li>
+    <li>最终版本合计重试 466 次（对话 B 326 次、对话 A 140 次），全部通过。</li>
+  </ul>
+
+  <h2>六、如何理解这些数字</h2>
+  <ul>
+    <li><strong>0 次失败不等于概率上正好是 0。</strong>466 次重试没有失败，统计上能确定真实的失败率低于约 0.65%；要证明它接近 0，需要更大的样本或上线后的实际数据。</li>
+    <li><strong>“避开缓存”单独带来多少提升看不出来。</strong>只加改错说明时，134 次重试失败 1 次；加上避开缓存后 466 次 0 失败。能确定的是没有变差，并且消除了“第二次复用第一次计算”这个因素。</li>
+    <li><strong>重放没有模拟线上批量并发。</strong>线上是半小时内集中跑 2000 多条，重放的并发更低。最终效果以线上每晚的 503 数量为准。</li>
+  </ul>
+
+  <h2>七、上线后关注</h2>
+  <ul>
+    <li><strong>看每晚批量跑完后的 503 数量。</strong>基线是 12-17 凌晨那批的 9 条，预期明显下降。</li>
+    <li><strong>如仍有两次都失败的个例，还有一步程序兜底可做。</strong>本次排查累计 712 次写错里，有 710 次的错 ID 能唯一对回一条真实消息，可以由程序直接替换。本次未纳入，按现行策略两次失败不返回报告。</li>
+  </ul>
+</main>
+</body>
+</html>
